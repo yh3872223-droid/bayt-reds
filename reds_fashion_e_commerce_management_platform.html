@@ -1,0 +1,3411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="REDS – ستايلك يبدأ من REDS | Fashion For Everyone. Egyptian casual clothing brand platform with bilingual RTL/LTR support, catalog, cart, checkout, order tracking, branch locator, and admin operations console." />
+  <meta property="og:title" content="REDS – ستايلك يبدأ من REDS | Fashion For Everyone" />
+  <meta property="og:description" content="اكتشف أحدث اختيارات الملابس الكاجوال والإطلالات اليومية مع REDS في مصر." />
+  <meta property="og:type" content="website" />
+  <title>REDS – ستايلك يبدأ من REDS | Fashion For Everyone</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo (Arabic) & Montserrat (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            redsBlack: '#111111',
+            redsRed: '#D71920',
+            redsRedHover: '#B51319',
+            redsWhite: '#FFFFFF',
+            redsGrayLight: '#F4F4F4',
+            redsGrayDark: '#333333',
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            montserrat: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F4F4F4;
+      --text-primary: #111111;
+      --text-secondary: #333333;
+      --accent-red: #D71920;
+    }
+
+    body {
+      font-family: 'Cairo', 'Montserrat', sans-serif;
+      background-color: #FFFFFF;
+      color: #111111;
+      overflow-x: hidden;
+    }
+
+    body[dir="ltr"] {
+      font-family: 'Montserrat', 'Cairo', sans-serif;
+    }
+
+    body[dir="rtl"] {
+      font-family: 'Cairo', 'Montserrat', sans-serif;
+    }
+
+    .product-card-img {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .product-card-img {
+      transform: scale(1.06);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F4F4F4;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #C5C5C5;
+      border-radius: 9999px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #D71920;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+    }
+  </style>
+</head>
+<body dir="rtl" class="bg-white text-redsBlack antialiased selection:bg-redsRed selection:text-white">
+
+  <!-- Toast / Status Banner Container -->
+  <div id="toast-container" class="fixed bottom-20 end-4 z-[90] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-2 sm:px-0"></div>
+
+  <!-- SECTION 1: ANNOUNCEMENT BAR -->
+  <div id="announcement-bar" class="bg-redsBlack text-white text-xs sm:text-sm py-2 px-3 border-b border-white/10 no-print">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <button id="prev-announcement" type="button" aria-label="Previous announcement" class="p-1.5 rounded-lg hover:bg-white/10 transition text-white/80 hover:text-white">
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </button>
+      <div id="announcement-text" class="text-center font-medium truncate flex-1">
+        ستايلك يبدأ من REDS — تشكيلة قمصان الكتان الكاجوال متوفرة الآن بسعر 325 ج.م
+      </div>
+      <button id="next-announcement" type="button" aria-label="Next announcement" class="p-1.5 rounded-lg hover:bg-white/10 transition text-white/80 hover:text-white">
+        <i class="fa-solid fa-chevron-left text-xs"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- SECTION 2 & 3: STICKY HEADER + NAVIGATION + PLATFORM WORKSPACE SWITCHER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <!-- Top Row: Brand Logo, Search Bar, Action Icons, Language Toggle -->
+      <div class="h-16 sm:h-20 flex items-center justify-between gap-3">
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-redsGrayLight text-redsBlack hover:bg-gray-200 transition">
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
+
+        <!-- REDS Brand Logo -->
+        <a href="#top" onclick="switchView('storefront')" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="bg-redsBlack text-white px-3 py-1.5 rounded-xl font-black tracking-wider text-xl sm:text-2xl flex items-center gap-1 border border-redsBlack group-hover:border-redsRed transition">
+            <span>REDS</span>
+            <span class="w-2 h-2 rounded-full bg-redsRed inline-block"></span>
+          </div>
+          <div class="hidden sm:flex flex-col leading-tight">
+            <span id="header-slogan-main" class="text-[11px] font-bold text-redsBlack tracking-wide">ستايلك يبدأ من REDS</span>
+            <span class="text-[10px] text-gray-500 font-medium">redsclo.com • EGP</span>
+          </div>
+        </a>
+
+        <!-- Live Search Bar -->
+        <div class="hidden md:flex relative flex-1 max-w-md mx-2">
+          <div class="relative w-full">
+            <input
+              id="global-search-input"
+              type="text"
+              autocomplete="off"
+              placeholder="ابحث عن قميص كتان، SKU، لون، أو مقاس..."
+              class="w-full bg-redsGrayLight border border-transparent focus:border-redsBlack focus:bg-white rounded-xl py-2.5 ps-10 pe-4 text-sm outline-none transition"
+            />
+            <i class="fa-solid fa-magnifying-glass absolute top-1/2 -translate-y-1/2 start-3.5 text-gray-500 text-sm"></i>
+            <button id="clear-search-btn" type="button" class="hidden absolute top-1/2 -translate-y-1/2 end-3 text-gray-400 hover:text-redsRed text-xs">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <!-- Live Search Suggestions Dropdown -->
+          <div id="search-suggestions-dropdown" class="hidden absolute top-full mt-2 w-full bg-white border border-gray-200 rounded-2xl shadow-xl overflow-hidden z-50"></div>
+        </div>
+
+        <!-- Header Actions: Language Toggle, Account, Wishlist, Cart -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Language Switcher (AR / EN) -->
+          <button
+            id="lang-toggle-btn"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-redsGrayLight hover:bg-redsBlack hover:text-white text-redsBlack font-bold text-xs transition flex items-center gap-1.5 border border-gray-200"
+            title="Switch Language / تغيير اللغة"
+          >
+            <i class="fa-solid fa-globe text-redsRed"></i>
+            <span id="lang-toggle-label">EN</span>
+          </button>
+
+          <!-- Account Button -->
+          <button
+            type="button"
+            onclick="switchView('account')"
+            class="p-2.5 rounded-xl bg-redsGrayLight hover:bg-gray-200 text-redsBlack transition relative"
+            title="حسابي / My Account"
+          >
+            <i class="fa-regular fa-user text-sm sm:text-base"></i>
+          </button>
+
+          <!-- Wishlist Button -->
+          <button
+            type="button"
+            onclick="openWishlistDrawer()"
+            class="p-2.5 rounded-xl bg-redsGrayLight hover:bg-gray-200 text-redsBlack transition relative"
+            title="المفضلة / Wishlist"
+          >
+            <i class="fa-regular fa-heart text-sm sm:text-base"></i>
+            <span id="wishlist-badge" class="absolute -top-1 -end-1 bg-redsRed text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Cart Button -->
+          <button
+            type="button"
+            onclick="openCartDrawer()"
+            class="px-3 py-2 rounded-xl bg-redsBlack hover:bg-redsRed text-white transition flex items-center gap-2 relative font-bold text-xs sm:text-sm"
+          >
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span id="header-cart-label" class="hidden sm:inline">السلة</span>
+            <span id="cart-badge" class="bg-redsRed text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Row -->
+      <div class="md:hidden pb-2.5 relative">
+        <div class="relative w-full">
+          <input
+            id="mobile-search-input"
+            type="text"
+            placeholder="ابحث بالاسم، SKU، أو اللون..."
+            class="w-full bg-redsGrayLight rounded-xl py-2 ps-9 pe-3 text-xs outline-none border border-transparent focus:border-redsBlack"
+          />
+          <i class="fa-solid fa-magnifying-glass absolute top-1/2 -translate-y-1/2 start-3 text-gray-500 text-xs"></i>
+        </div>
+        <div id="mobile-search-suggestions" class="hidden absolute top-full mt-1 w-full bg-white border border-gray-200 rounded-xl shadow-xl z-50"></div>
+      </div>
+
+      <!-- SECTION 3: MAIN NAVIGATION + MULTI-VIEW MODE TABS -->
+      <div class="border-t border-gray-100 py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+        <!-- Storefront Navigation Links -->
+        <nav id="main-nav-links" class="flex items-center gap-1 sm:gap-2 overflow-x-auto custom-scroll pb-1 lg:pb-0 text-xs sm:text-sm font-bold">
+          <button type="button" onclick="navigateCategory('all', 'storefront')" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-redsGrayLight whitespace-nowrap transition">الرئيسية</button>
+          <button type="button" onclick="navigateCategory('all', 'catalog')" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-redsGrayLight whitespace-nowrap transition">تسوق الكل</button>
+          <button type="button" onclick="navigateCategory('t-shirts', 'catalog')" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-redsGrayLight whitespace-nowrap transition">تيشيرتات</button>
+          <button type="button" onclick="navigateCategory('shirts', 'catalog')" class="nav-pill px-3 py-1.5 rounded-lg bg-redsBlack text-white whitespace-nowrap transition">قمصان</button>
+          <button type="button" onclick="navigateCategory('collections', 'catalog')" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-redsGrayLight whitespace-nowrap transition">الكولكشن</button>
+          <button type="button" onclick="navigateCategory('new-arrivals', 'catalog')" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-redsGrayLight whitespace-nowrap transition">وصل حديثاً</button>
+          <button type="button" onclick="navigateCategory('best-sellers', 'catalog')" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-redsGrayLight whitespace-nowrap transition">الأكثر مبيعاً</button>
+          <button type="button" onclick="navigateCategory('offers', 'catalog')" class="nav-pill px-3 py-1.5 rounded-lg text-redsRed hover:bg-red-50 whitespace-nowrap transition">العروض</button>
+          <button type="button" onclick="switchView('stores')" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-redsGrayLight whitespace-nowrap transition">فروعنا</button>
+        </nav>
+
+        <!-- Interactive Platform Workspace Switcher (5 Core Views) -->
+        <div class="flex items-center gap-1 bg-redsGrayLight p-1 rounded-xl overflow-x-auto custom-scroll shrink-0">
+          <button data-view-tab="storefront" type="button" onclick="switchView('storefront')" class="view-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold whitespace-nowrap transition bg-redsBlack text-white">
+            1. الواجهة الرئيسية
+          </button>
+          <button data-view-tab="catalog" type="button" onclick="switchView('catalog')" class="view-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold whitespace-nowrap transition text-redsGrayDark hover:bg-white">
+            2. الكتالوج والمنتجات
+          </button>
+          <button data-view-tab="checkout" type="button" onclick="switchView('checkout')" class="view-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold whitespace-nowrap transition text-redsGrayDark hover:bg-white">
+            3. الدفع وتتبع الطلبات
+          </button>
+          <button data-view-tab="stores" type="button" onclick="switchView('stores')" class="view-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold whitespace-nowrap transition text-redsGrayDark hover:bg-white">
+            4. الفروع والمخزون
+          </button>
+          <button data-view-tab="admin" type="button" onclick="switchView('admin')" class="view-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold whitespace-nowrap transition text-redsGrayDark hover:bg-white flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-redsRed"></span>
+            <span>5. الإدارة والنظام</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-white border-t border-gray-200 px-4 py-4 space-y-2">
+      <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+        <button type="button" onclick="switchView('storefront'); toggleMobileMenu(false)" class="p-2.5 rounded-xl bg-redsGrayLight text-start">الرئيسية</button>
+        <button type="button" onclick="switchView('catalog'); toggleMobileMenu(false)" class="p-2.5 rounded-xl bg-redsGrayLight text-start">الكتالوج</button>
+        <button type="button" onclick="switchView('checkout'); toggleMobileMenu(false)" class="p-2.5 rounded-xl bg-redsGrayLight text-start">الدفع وتتبع الطلب</button>
+        <button type="button" onclick="switchView('stores'); toggleMobileMenu(false)" class="p-2.5 rounded-xl bg-redsGrayLight text-start">الفروع والمخزون</button>
+        <button type="button" onclick="switchView('account'); toggleMobileMenu(false)" class="p-2.5 rounded-xl bg-redsGrayLight text-start">حسابي</button>
+        <button type="button" onclick="switchView('admin'); toggleMobileMenu(false)" class="p-2.5 rounded-xl bg-redsRed text-white text-start">لوحة الإدارة</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main id="top" class="min-h-screen">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: STOREFRONT HOMEPAGE (SECTIONS 4 - 16)                         -->
+    <!-- ===================================================================== -->
+    <section id="view-storefront" class="app-view">
+      <!-- SECTION 4: HERO CAMPAIGN -->
+      <div class="relative bg-redsBlack text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5 z-10">
+            <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-redsRed animate-pulse"></span>
+              <span id="hero-badge-text">REDS EGYPT • EGP • ستايلك يبدأ من REDS</span>
+            </div>
+
+            <h1 id="hero-headline" class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight">
+              جدّد ستايلك مع <span class="text-redsRed">REDS</span>
+            </h1>
+
+            <p id="hero-description" class="text-base sm:text-lg text-gray-200 max-w-2xl leading-relaxed font-medium">
+              اكتشف أحدث اختيارات الملابس الكاجوال والإطلالات اليومية.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                id="hero-cta-shop"
+                type="button"
+                onclick="navigateCategory('shirts', 'catalog')"
+                class="px-6 py-3.5 rounded-xl bg-redsRed hover:bg-redsRedHover text-white font-extrabold text-sm sm:text-base shadow-lg shadow-redsRed/25 transition flex items-center gap-2"
+              >
+                <span>تسوق الآن</span>
+                <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180 text-xs"></i>
+              </button>
+              <button
+                id="hero-cta-collection"
+                type="button"
+                onclick="navigateCategory('all', 'catalog')"
+                class="px-6 py-3.5 rounded-xl bg-white text-redsBlack hover:bg-redsGrayLight font-extrabold text-sm sm:text-base transition flex items-center gap-2"
+              >
+                <i class="fa-solid fa-layer-group text-redsRed"></i>
+                <span>اكتشف الكولكشن</span>
+              </button>
+              <button
+                type="button"
+                onclick="openSizeGuideModal('shirts')"
+                class="px-4 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/20 transition"
+              >
+                <i class="fa-solid fa-ruler-horizontal me-1"></i>
+                <span id="hero-size-btn">دليل المقاسات</span>
+              </button>
+            </div>
+
+            <!-- Verified Catalog Highlight Strip -->
+            <div class="pt-4 border-t border-white/10 flex flex-wrap gap-6 text-xs text-gray-300">
+              <div>
+                <span class="block text-white font-extrabold text-sm">325 EGP</span>
+                <span id="hero-price-note">قميص كتان متوفر (أبيض، أزرق، أسود، بيج، زيتي)</span>
+              </div>
+              <div>
+                <span class="block text-white font-extrabold text-sm">M • L • XL • 2XL</span>
+                <span id="hero-sizes-note">مقاسات متوفرة حسب المخزون</span>
+              </div>
+              <div>
+                <span class="block text-white font-extrabold text-sm">COD + Online</span>
+                <span id="hero-payment-note">دفع عند الاستلام وشحن لمحافظات مصر</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Campaign Visual Showcase -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-zinc-800 via-zinc-900 to-black border border-white/15 p-5 sm:p-6 shadow-2xl">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-redsRed text-white">Linen-Style Shirts</span>
+                <span class="text-xs text-gray-300 font-bold">EGP 325</span>
+              </div>
+
+              <!-- Stylised Editorial Shirt Feature Card -->
+              <div class="aspect-[4/4] rounded-2xl bg-gradient-to-tr from-stone-200 via-white to-stone-100 text-redsBlack p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="flex items-center justify-between z-10">
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-redsBlack text-white">REGULAR FIT</span>
+                  <span class="text-xs font-bold text-gray-600">REDS CLO</span>
+                </div>
+
+                <!-- Custom SVG Shirt Illustration -->
+                <div class="my-auto flex flex-col items-center justify-center z-10 py-3">
+                  <svg id="hero-shirt-svg" viewBox="0 0 220 220" class="w-40 h-40 sm:w-48 sm:h-48 drop-shadow-md transition-all duration-300">
+                    <path d="M72 34 L110 56 L148 34 L184 58 L204 114 L172 126 L158 88 L158 192 L62 192 L62 88 L48 126 L16 114 L36 58 Z" fill="#F5F5F0" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M88 43 L110 68 L132 43" fill="none" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+                    <line x1="110" y1="68" x2="110" y2="192" stroke="#111111" stroke-width="2.5" stroke-dasharray="5 5"/>
+                    <circle cx="110" cy="96" r="2.5" fill="#111111"/>
+                    <circle cx="110" cy="124" r="2.5" fill="#111111"/>
+                    <circle cx="110" cy="152" r="2.5" fill="#111111"/>
+                    <rect x="122" y="102" width="26" height="30" rx="3" fill="none" stroke="#111111" stroke-width="2.5"/>
+                  </svg>
+                  <p class="text-xs font-extrabold text-redsBlack mt-2" id="hero-shirt-caption">قميص كتان — 5 ألوان أساسية</p>
+                </div>
+
+                <!-- Interactive Color Swatches in Hero -->
+                <div class="z-10 bg-white/90 backdrop-blur rounded-xl p-3 border border-gray-200 flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-gray-700" id="hero-swatch-label">اختر اللون لمعاينته:</span>
+                  <div class="flex items-center gap-2" id="hero-color-swatches"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: SHOP BY CATEGORY (ONLY PUBLISH CATEGORIES WITH PRODUCTS) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+          <div>
+            <span class="text-xs font-extrabold text-redsRed uppercase tracking-wider">CATEGORIES</span>
+            <h2 id="sec-categories-title" class="text-2xl sm:text-3xl font-black text-redsBlack mt-1">تسوق حسب الفئة</h2>
+            <p id="sec-categories-sub" class="text-xs sm:text-sm text-gray-500 mt-1">يتم نشر الفئات التي تحتوي على منتجات فعالة فقط ويمكن إدارتها من لوحة التحكم.</p>
+          </div>
+          <button type="button" onclick="switchView('catalog')" class="text-xs sm:text-sm font-extrabold text-redsBlack hover:text-redsRed flex items-center gap-1 self-start sm:self-auto">
+            <span id="view-all-catalog-link">عرض الكتالوج الكامل</span>
+            <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180 text-xs"></i>
+          </button>
+        </div>
+        <div id="home-categories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+      </div>
+
+      <!-- SECTION 6: NEW ARRIVALS -->
+      <div class="bg-redsGrayLight py-12 sm:py-16 border-y border-gray-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between mb-8">
+            <div>
+              <span class="text-xs font-extrabold text-redsRed uppercase tracking-wider">NEW IN</span>
+              <h2 id="sec-new-title" class="text-2xl sm:text-3xl font-black text-redsBlack mt-1">وصل حديثاً</h2>
+            </div>
+            <button type="button" onclick="navigateCategory('new-arrivals', 'catalog')" class="px-4 py-2 rounded-xl bg-white hover:bg-redsBlack hover:text-white border border-gray-200 text-xs font-extrabold transition">
+              عرض الكل
+            </button>
+          </div>
+          <div id="home-new-arrivals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+      </div>
+
+      <!-- SECTION 7: BEST SELLERS -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <span class="text-xs font-extrabold text-redsRed uppercase tracking-wider">TOP SALES</span>
+            <h2 id="sec-bestsellers-title" class="text-2xl sm:text-3xl font-black text-redsBlack mt-1">الأكثر مبيعاً</h2>
+          </div>
+          <button type="button" onclick="navigateCategory('best-sellers', 'catalog')" class="px-4 py-2 rounded-xl bg-redsGrayLight hover:bg-redsBlack hover:text-white text-xs font-extrabold transition">
+            عرض الكل
+          </button>
+        </div>
+        <div id="home-bestsellers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+
+      <!-- SECTION 8 & 9: FEATURED COLLECTIONS & MEN'S CASUAL FASHION -->
+      <div class="bg-redsBlack text-white py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Featured Collection Banner -->
+            <div class="rounded-3xl bg-gradient-to-br from-zinc-800 to-zinc-950 border border-white/10 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-redsRed text-white text-[11px] font-extrabold mb-3">FEATURED COLLECTION</span>
+                <h3 id="sec-collection-title" class="text-2xl sm:text-3xl font-black">مجموعة قمصان الكتان اليومية</h3>
+                <p id="sec-collection-desc" class="text-sm text-gray-300 mt-2 leading-relaxed">
+                  تصميم Regular Fit عملي بياقة وأكمام طويلة بأزرار وإغلاق أمامي بأزرار، متوفر بألوان الأبيض والأزرق والأسود والبيج والزيتي.
+                </p>
+              </div>
+              <div class="mt-6 flex items-center gap-3">
+                <button type="button" onclick="navigateCategory('shirts', 'catalog')" class="px-5 py-2.5 rounded-xl bg-white text-redsBlack hover:bg-redsGrayLight font-extrabold text-xs sm:text-sm transition">
+                  تسوق القمصان
+                </button>
+              </div>
+            </div>
+
+            <!-- Men's Casual Fashion Banner -->
+            <div class="rounded-3xl bg-gradient-to-br from-redsRed/90 to-red-950 border border-white/15 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-white text-redsBlack text-[11px] font-extrabold mb-3">MEN'S CASUAL</span>
+                <h3 id="sec-mens-title" class="text-2xl sm:text-3xl font-black">أزياء كاجوال رجالي يومية</h3>
+                <p id="sec-mens-desc" class="text-sm text-red-100 mt-2 leading-relaxed">
+                  إطلالات مريحة وعصرية تناسب العمل والخروجات اليومية في مصر، مع إمكانية فحص توفر المقاس واللون حسب الفرع.
+                </p>
+              </div>
+              <div class="mt-6 flex items-center gap-3">
+                <button type="button" onclick="switchView('stores')" class="px-5 py-2.5 rounded-xl bg-redsBlack text-white hover:bg-zinc-900 font-extrabold text-xs sm:text-sm transition">
+                  فحص توفر الفروع
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 10: SPECIAL OFFERS -->
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <span class="text-xs font-extrabold text-redsRed uppercase tracking-wider">OFFERS & BUNDLES</span>
+                <h3 id="sec-offers-title" class="text-2xl font-black mt-1">العروض الخاصة</h3>
+              </div>
+              <button type="button" onclick="navigateCategory('offers', 'catalog')" class="text-xs font-extrabold text-white underline hover:text-redsRed">
+                كل العروض
+              </button>
+            </div>
+            <div id="home-offers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 11: BRAND STORY -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="rounded-3xl bg-redsGrayLight p-6 sm:p-10 lg:p-12 border border-gray-200 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="text-xs font-extrabold text-redsRed uppercase tracking-wider">ABOUT REDS</span>
+            <h2 id="sec-story-title" class="text-2xl sm:text-4xl font-black text-redsBlack">قصة REDS — ستايلك يبدأ من REDS</h2>
+            <p id="sec-story-p1" class="text-sm sm:text-base text-redsGrayDark leading-relaxed">
+              تُعد REDS علامة تجارية مصرية للأزياء الكاجوال اليومية (redsclo.com / @reds_clothes_brand) تركز على تقديم قطع عملية وعصرية بأسعار مناسبة للسوق المصري مع دعم تجربة تسوق متكاملة باللغتين العربية والإنجليزية.
+            </p>
+            <p id="sec-story-p2" class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+              تعتمد المنصة على بيانات المنتجات الفعلية دون اختلاق مواصفات أو مراجعات وهمية، وتتيح لإدارة المتجر التحكم الكامل في المنتجات، الفئات، الأسعار، مخزون الفروع، والطلبات.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="button" onclick="switchView('catalog')" class="px-5 py-2.5 rounded-xl bg-redsBlack text-white font-bold text-xs sm:text-sm hover:bg-redsRed transition">
+                استكشف المنتجات
+              </button>
+              <button type="button" onclick="switchView('admin')" class="px-5 py-2.5 rounded-xl bg-white text-redsBlack border border-gray-300 font-bold text-xs sm:text-sm hover:border-redsBlack transition">
+                معاينة لوحة الإدارة والمعمارية
+              </button>
+            </div>
+          </div>
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-gray-200">
+              <div class="text-2xl font-black text-redsRed">AR / EN</div>
+              <div class="text-xs font-bold text-gray-700 mt-1">RTL & LTR Experience</div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-gray-200">
+              <div class="text-2xl font-black text-redsBlack">EGP</div>
+              <div class="text-xs font-bold text-gray-700 mt-1">العملة المحلية المعتمدة</div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-gray-200">
+              <div class="text-2xl font-black text-redsBlack">Shopify + DB</div>
+              <div class="text-xs font-bold text-gray-700 mt-1">تكامل تجاري وإداري</div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-gray-200">
+              <div class="text-2xl font-black text-redsRed">Multi-Branch</div>
+              <div class="text-xs font-bold text-gray-700 mt-1">مخزون الفروع والطلبات</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 12: STORE LOCATOR PREVIEW -->
+      <div class="bg-redsGrayLight py-12 sm:py-16 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-extrabold text-redsRed uppercase tracking-wider">BRANCH LOCATOR</span>
+              <h2 id="sec-stores-title" class="text-2xl sm:text-3xl font-black text-redsBlack mt-1">دليل الفروع والمواقع التاريخية المرجعية</h2>
+              <p id="sec-stores-note" class="text-xs text-gray-600 mt-1">
+                تنويه: المواقع المدرجة أدناه مراجع جغرافية تاريخية عامة لـ REDS وتخضع للتحقق الإداري قبل اعتماد الحالة النشطة المباشرة.
+              </p>
+            </div>
+            <button type="button" onclick="switchView('stores')" class="px-5 py-2.5 rounded-xl bg-redsBlack text-white font-extrabold text-xs sm:text-sm hover:bg-redsRed transition self-start sm:self-auto">
+              فتح دليل الفروع ومخزون الفروع
+            </button>
+          </div>
+          <div id="home-stores-preview" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- SECTION 13 & 14: VERIFIED REVIEWS POLICY + INSTAGRAM GALLERY -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+        <!-- Section 13: Customer Reviews (No fabricated reviews) -->
+        <div class="rounded-3xl border border-gray-200 p-6 sm:p-8 bg-white">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="text-xs font-extrabold text-redsRed uppercase tracking-wider">VERIFIED REVIEWS ONLY</span>
+              <h3 id="sec-reviews-title" class="text-2xl font-black text-redsBlack mt-1">آراء العملاء الموثقة</h3>
+            </div>
+            <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-redsGrayLight text-redsGrayDark">
+              لا يتم نشر مراجعات وهمية أو غير موثقة
+            </span>
+          </div>
+          <div id="verified-reviews-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Section 14: Instagram Gallery (@reds_clothes_brand) -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <div>
+              <span class="text-xs font-extrabold text-redsRed uppercase tracking-wider">@REDS_CLOTHES_BRAND</span>
+              <h3 id="sec-ig-title" class="text-2xl font-black text-redsBlack mt-1">معرض إنستغرام الرسمي</h3>
+            </div>
+            <a href="https://www.instagram.com/reds_clothes_brand/" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-extrabold text-redsBlack hover:text-redsRed flex items-center gap-1.5">
+              <i class="fa-brands fa-instagram text-redsRed text-base"></i>
+              <span>@reds_clothes_brand</span>
+            </a>
+          </div>
+          <div id="instagram-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- SECTION 15: NEWSLETTER -->
+      <div class="bg-redsBlack text-white py-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-4">
+          <span class="text-xs font-extrabold text-redsRed uppercase tracking-wider">NEWSLETTER</span>
+          <h3 id="sec-newsletter-title" class="text-2xl sm:text-3xl font-black">اشترك في النشرة البريدية لـ REDS</h3>
+          <p id="sec-newsletter-desc" class="text-xs sm:text-sm text-gray-300">
+            كن أول من يعرف عند توفر تشكيلات جديدة أو عروض موسمية على redsclo.com.
+          </p>
+          <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto pt-2">
+            <input
+              id="newsletter-email"
+              type="email"
+              required
+              placeholder="name@example.com"
+              class="flex-1 px-4 py-3 rounded-xl bg-white text-redsBlack text-sm outline-none"
+            />
+            <button type="submit" class="px-6 py-3 rounded-xl bg-redsRed hover:bg-redsRedHover text-white font-extrabold text-sm transition">
+              اشتراك
+            </button>
+          </form>
+          <p id="newsletter-status" class="text-xs text-emerald-400 font-bold hidden"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: CATALOG, SEARCH, FILTERS & PRODUCT DETAILS                    -->
+    <!-- ===================================================================== -->
+    <section id="view-catalog" class="app-view hidden py-8 sm:py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Catalog Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-gray-200">
+          <div>
+            <span class="text-xs font-extrabold text-redsRed uppercase tracking-wider">REDS CATALOG</span>
+            <h1 id="catalog-page-title" class="text-2xl sm:text-4xl font-black text-redsBlack mt-1">كتالوج منتجات REDS</h1>
+            <p id="catalog-page-sub" class="text-xs sm:text-sm text-gray-500 mt-1">
+              قمصان الكتان المدرجة بسعر مرجعي 325 ج.م بمقاسات M, L, XL, 2XL مع فلاتر البحث والمقاسات والمخزون.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openSizeGuideModal('shirts')" class="px-4 py-2.5 rounded-xl bg-redsGrayLight hover:bg-gray-200 text-redsBlack font-bold text-xs transition flex items-center gap-1.5">
+              <i class="fa-solid fa-ruler"></i>
+              <span>دليل المقاسات وكيفية القياس</span>
+            </button>
+            <button type="button" onclick="resetCatalogFilters()" class="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-redsBlack text-xs font-bold transition">
+              إعادة ضبط الفلاتر
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6">
+          <!-- Left Sidebar Filters -->
+          <aside class="lg:col-span-3 space-y-6 bg-redsGrayLight/70 p-5 rounded-2xl border border-gray-200 h-fit">
+            <div>
+              <label class="block text-xs font-extrabold text-redsBlack mb-2">بحث (اسم، SKU، لون، خامة)</label>
+              <input id="catalog-search-input" type="text" placeholder="مثال: كتان، أبيض، SKU..." class="w-full bg-white border border-gray-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-redsBlack" />
+            </div>
+
+            <!-- Category Filter (Only categories with products) -->
+            <div>
+              <label class="block text-xs font-extrabold text-redsBlack mb-2">الفئة</label>
+              <select id="filter-category" class="w-full bg-white border border-gray-200 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-redsBlack"></select>
+            </div>
+
+            <!-- Size Filter -->
+            <div>
+              <label class="block text-xs font-extrabold text-redsBlack mb-2">المقاس</label>
+              <div id="filter-size-pills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Color Filter -->
+            <div>
+              <label class="block text-xs font-extrabold text-redsBlack mb-2">اللون</label>
+              <select id="filter-color" class="w-full bg-white border border-gray-200 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-redsBlack">
+                <option value="all">جميع الألوان</option>
+              </select>
+            </div>
+
+            <!-- Fabric Filter -->
+            <div>
+              <label class="block text-xs font-extrabold text-redsBlack mb-2">الخامة المسجلة</label>
+              <select id="filter-fabric" class="w-full bg-white border border-gray-200 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-redsBlack">
+                <option value="all">جميع الخامات</option>
+              </select>
+            </div>
+
+            <!-- Price Range Filter -->
+            <div>
+              <div class="flex items-center justify-between text-xs font-extrabold mb-1.5">
+                <span>الحد الأقصى للسعر (EGP)</span>
+                <span id="filter-price-val" class="text-redsRed">500 EGP</span>
+              </div>
+              <input id="filter-max-price" type="range" min="150" max="1500" step="25" value="500" class="w-full accent-redsRed cursor-pointer" />
+            </div>
+
+            <!-- Quick Toggles -->
+            <div class="space-y-2 pt-2 border-t border-gray-200 text-xs font-bold">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="filter-in-stock" type="checkbox" class="accent-redsRed rounded" />
+                <span>متوفر في المخزون فقط</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="filter-new-only" type="checkbox" class="accent-redsRed rounded" />
+                <span>وصل حديثاً فقط</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="filter-discount-only" type="checkbox" class="accent-redsRed rounded" />
+                <span>المنتجات المخفضة فقط</span>
+              </label>
+            </div>
+
+            <!-- Future Categories Notice -->
+            <div class="p-3 rounded-xl bg-white border border-gray-200 text-[11px] text-gray-600 space-y-1">
+              <p class="font-extrabold text-redsBlack">فئات توسعية مقترحة (غير منشورة بدون منتجات):</p>
+              <p>تيشيرتات، بناطيل، هوديز، سويت شيرت، جاكيتات، شورتات، أطقم متناسقة — تظهر تلقائياً فور إضافة منتجات فعلية لها من لوحة الإدارة.</p>
+            </div>
+          </aside>
+
+          <!-- Right Product Grid & Sorting -->
+          <div class="lg:col-span-9 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-redsGrayLight/60 p-3.5 rounded-2xl border border-gray-200">
+              <div class="text-xs sm:text-sm font-bold text-redsGrayDark">
+                <span id="catalog-count-label">عرض 5 منتجات</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="sort-products" class="text-xs font-bold text-gray-600">ترتيب حسب:</label>
+                <select id="sort-products" class="bg-white border border-gray-200 rounded-xl px-3 py-1.5 text-xs font-bold outline-none focus:border-redsBlack">
+                  <option value="featured">المميز</option>
+                  <option value="newest">الأحدث</option>
+                  <option value="price-asc">الأقل سعراً (EGP)</option>
+                  <option value="price-desc">الأعلى سعراً (EGP)</option>
+                  <option value="bestselling">الأكثر مبيعاً</option>
+                  <option value="popular">الأكثر شعبية</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="catalog-products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+
+            <!-- Empty State -->
+            <div id="catalog-empty-state" class="hidden text-center py-16 bg-redsGrayLight rounded-3xl border border-dashed border-gray-300 space-y-3">
+              <i class="fa-solid fa-shirt text-4xl text-gray-400"></i>
+              <h3 class="text-lg font-extrabold text-redsBlack">لا توجد منتجات مطابقة للفلاتر الحالية</h3>
+              <p class="text-xs text-gray-500">جرّب تعديل معايير البحث أو إعادة ضبط الفلاتر.</p>
+              <button type="button" onclick="resetCatalogFilters()" class="px-5 py-2.5 rounded-xl bg-redsBlack text-white text-xs font-bold">إعادة ضبط الفلاتر</button>
+            </div>
+
+            <!-- Recently Viewed Products Strip -->
+            <div class="pt-8 border-t border-gray-200">
+              <h3 class="text-lg font-black text-redsBlack mb-4">المنتجات التي شاهدتها مؤخراً</h3>
+              <div id="recently-viewed-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: CART, EGYPTIAN CHECKOUT & ORDER TRACKING                      -->
+    <!-- ===================================================================== -->
+    <section id="view-checkout" class="app-view hidden py-8 sm:py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-200 pb-5">
+          <div>
+            <span class="text-xs font-extrabold text-redsRed uppercase tracking-wider">CART • CHECKOUT • ORDER TRACKING</span>
+            <h1 class="text-2xl sm:text-4xl font-black text-redsBlack mt-1">سلة التسوق، إتمام الطلب وتتبع الشحنات</h1>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="switchView('catalog')" class="px-4 py-2 rounded-xl bg-redsGrayLight hover:bg-gray-200 text-xs font-extrabold">
+              + إضافة منتجات
+            </button>
+            <a href="#order-tracking-section" class="px-4 py-2 rounded-xl bg-redsBlack text-white hover:bg-redsRed text-xs font-extrabold transition">
+              تتبع طلب برقم الهاتف
+            </a>
+          </div>
+        </div>
+
+        <!-- Cart + Checkout Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left 7 Cols: Cart Items + Egyptian Checkout Form -->
+          <div class="lg:col-span-7 space-y-8">
+            <!-- Shopping Cart Box -->
+            <div class="bg-white rounded-3xl border border-gray-200 p-5 sm:p-6 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-black text-redsBlack flex items-center gap-2">
+                  <i class="fa-solid fa-bag-shopping text-redsRed"></i>
+                  <span>عناصر السلة (<span id="checkout-page-cart-count">0</span>)</span>
+                </h2>
+                <button type="button" onclick="clearCart()" class="text-xs font-bold text-gray-500 hover:text-redsRed">تفريغ السلة</button>
+              </div>
+              <div id="checkout-cart-items" class="space-y-3"></div>
+            </div>
+
+            <!-- Egyptian Checkout Form -->
+            <form id="egypt-checkout-form" class="bg-white rounded-3xl border border-gray-200 p-5 sm:p-6 shadow-sm space-y-5">
+              <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <h2 class="text-lg font-black text-redsBlack">بيانات الشحن والتوصيل (مصر)</h2>
+                <span class="text-xs font-bold text-redsRed">EGP</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-extrabold mb-1.5">الاسم الكامل *</label>
+                  <input id="chk-fullname" type="text" required placeholder="مثال: كريم محمود حسن" class="w-full bg-redsGrayLight border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-redsBlack" />
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold mb-1.5">رقم الموبايل *</label>
+                  <input id="chk-mobile" type="tel" required placeholder="010xxxxxxxx" class="w-full bg-redsGrayLight border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-redsBlack" />
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold mb-1.5">رقم الواتساب</label>
+                  <input id="chk-whatsapp" type="tel" placeholder="010xxxxxxxx" class="w-full bg-redsGrayLight border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-redsBlack" />
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold mb-1.5">المحافظة *</label>
+                  <select id="chk-governorate" onchange="updateShippingRate()" class="w-full bg-redsGrayLight border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none focus:border-redsBlack">
+                    <option value="Cairo" data-rate="50">القاهرة — شحن 50 ج.م</option>
+                    <option value="Giza" data-rate="50">الجيزة — شحن 50 ج.م</option>
+                    <option value="Alexandria" data-rate="65">الإسكندرية — شحن 65 ج.م</option>
+                    <option value="Dakahlia" data-rate="70">الدقهلية (المنصورة) — شحن 70 ج.م</option>
+                    <option value="Kafr El Sheikh" data-rate="75">كفر الشيخ (دسوق) — شحن 75 ج.م</option>
+                    <option value="Beheira" data-rate="75">البحيرة (إيتاي البارود) — شحن 75 ج.م</option>
+                    <option value="Qalyubia" data-rate="55">القليوبية (شبرا الخيمة) — شحن 55 ج.م</option>
+                    <option value="Other" data-rate="85">محافظات أخرى — شحن 85 ج.م</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold mb-1.5">المدينة / المركز *</label>
+                  <input id="chk-city" type="text" required placeholder="مثال: مدينة نصر / المعادي / الدقي" class="w-full bg-redsGrayLight border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-redsBlack" />
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold mb-1.5">المنطقة / الحي *</label>
+                  <input id="chk-area" type="text" required placeholder="مثال: الحي السابع / زهراء المعادي" class="w-full bg-redsGrayLight border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-redsBlack" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold mb-1.5">العنوان التفصيلي *</label>
+                <input id="chk-address" type="text" required placeholder="اسم الشارع وأقرب علامة مميزة" class="w-full bg-redsGrayLight border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-redsBlack" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-extrabold mb-1.5">رقم العقار / المبنى *</label>
+                  <input id="chk-building" type="text" required placeholder="مثال: 14" class="w-full bg-redsGrayLight border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-redsBlack" />
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold mb-1.5">رقم الشقة / الدور</label>
+                  <input id="chk-apartment" type="text" placeholder="مثال: شقة 6، الدور 3" class="w-full bg-redsGrayLight border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-redsBlack" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold mb-1.5">ملاحظات الطلب</label>
+                <textarea id="chk-notes" rows="2" placeholder="مواعيد الاستلام المفضلة أو أي تعليمات للمندوب..." class="w-full bg-redsGrayLight border border-gray-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-redsBlack"></textarea>
+              </div>
+
+              <!-- Payment Methods -->
+              <div class="space-y-2.5 pt-2">
+                <label class="block text-xs font-extrabold text-redsBlack">طريقة الدفع</label>
+                <div id="payment-methods-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <label class="flex items-center gap-2.5 p-3 rounded-xl border border-redsBlack bg-redsGrayLight/60 cursor-pointer text-xs font-bold">
+                    <input type="radio" name="paymentMethod" value="COD" checked class="accent-redsRed" />
+                    <span>الدفع عند الاستلام (COD)</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 hover:border-redsBlack cursor-pointer text-xs font-bold">
+                    <input type="radio" name="paymentMethod" value="Online Gateway" class="accent-redsRed" />
+                    <span>دفع إلكتروني (بطاقة / محفظة)</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 hover:border-redsBlack cursor-pointer text-xs font-bold">
+                    <input type="radio" name="paymentMethod" value="InstaPay / Branch Reserve" class="accent-redsRed" />
+                    <span>تحويل / حجز فرع</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button type="submit" class="flex-1 py-3.5 px-6 rounded-xl bg-redsRed hover:bg-redsRedHover text-white font-black text-sm shadow-lg shadow-redsRed/20 transition">
+                  تأكيد وإنشاء الطلب
+                </button>
+                <button type="button" onclick="submitOrderAndWhatsApp()" class="py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm transition flex items-center justify-center gap-2">
+                  <i class="fa-brands fa-whatsapp text-base"></i>
+                  <span>إرسال الطلب عبر واتساب</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right 5 Cols: Coupon, Order Summary & Latest Confirmation -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-redsGrayLight rounded-3xl border border-gray-200 p-5 sm:p-6 space-y-4 sticky top-28">
+              <h2 class="text-lg font-black text-redsBlack">ملخص الطلب والكوبونات</h2>
+
+              <!-- Coupon Form -->
+              <div class="flex gap-2">
+                <input id="coupon-code-input" type="text" placeholder="كود الخصم (جرّب: REDS10 أو LINEN50)" class="flex-1 bg-white border border-gray-300 rounded-xl px-3.5 py-2 text-xs font-bold uppercase outline-none focus:border-redsBlack" />
+                <button type="button" onclick="applyCoupon()" class="px-4 py-2 rounded-xl bg-redsBlack text-white text-xs font-extrabold hover:bg-redsRed transition">
+                  تطبيق
+                </button>
+              </div>
+              <p id="coupon-feedback" class="text-xs font-bold text-emerald-700 hidden"></p>
+
+              <div class="space-y-2.5 pt-3 border-t border-gray-300/70 text-sm">
+                <div class="flex justify-between">
+                  <span class="text-gray-600">المجموع الفرعي</span>
+                  <span id="summary-subtotal" class="font-extrabold">0 EGP</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600">الخصم</span>
+                  <span id="summary-discount" class="font-extrabold text-emerald-700">-0 EGP</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600">مصاريف الشحن</span>
+                  <span id="summary-shipping" class="font-extrabold">50 EGP</span>
+                </div>
+                <div class="flex justify-between text-base pt-3 border-t border-gray-300 font-black text-redsBlack">
+                  <span>الإجمالي النهائي</span>
+                  <span id="summary-total" class="text-redsRed">50 EGP</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Order Confirmation Card (Shown after checkout) -->
+            <div id="order-confirmation-card" class="hidden bg-emerald-50 border border-emerald-300 rounded-3xl p-5 sm:p-6 space-y-3">
+              <div class="flex items-center gap-2 text-emerald-800 font-black text-base">
+                <i class="fa-solid fa-circle-check text-xl"></i>
+                <span>تم تسجيل الطلب وحجز المخزون بنجاح!</span>
+              </div>
+              <div id="order-confirmation-details" class="text-xs text-emerald-950 space-y-1.5 leading-relaxed"></div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <button id="conf-track-btn" type="button" class="px-4 py-2 rounded-xl bg-redsBlack text-white text-xs font-extrabold">
+                  تتبع هذا الطلب الآن
+                </button>
+                <button id="conf-invoice-btn" type="button" class="px-4 py-2 rounded-xl bg-white border border-emerald-400 text-emerald-900 text-xs font-extrabold">
+                  طباعة الفاتورة
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ORDER TRACKING SECTION (BY ORDER NUMBER + PHONE NUMBER) -->
+        <div id="order-tracking-section" class="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-extrabold text-redsRed uppercase tracking-wider">ORDER TRACKING</span>
+              <h2 class="text-2xl font-black text-redsBlack mt-1">تتبع حالة الطلب (برقم الطلب ورقم الهاتف)</h2>
+              <p class="text-xs text-gray-500 mt-1">أدخل رقم الطلب ورقم الموبايل المسجل لمتابعة المراحل من جديد حتى التسليم.</p>
+            </div>
+            <div class="text-xs bg-redsGrayLight px-3.5 py-2 rounded-xl font-bold text-redsGrayDark">
+              المراحل: New • Pending Confirmation • Confirmed • Preparing • Shipped • Delivered • Cancelled • Returned
+            </div>
+          </div>
+
+          <form id="track-order-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input id="track-order-number" type="text" required placeholder="رقم الطلب (مثال: RDS-2026-1001)" class="bg-redsGrayLight border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold outline-none focus:border-redsBlack" />
+            <input id="track-phone-number" type="tel" required placeholder="رقم الهاتف المسجل (مثال: 01012345678)" class="bg-redsGrayLight border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold outline-none focus:border-redsBlack" />
+            <button type="submit" class="py-2.5 px-6 rounded-xl bg-redsBlack hover:bg-redsRed text-white font-extrabold text-sm transition">
+              تتبع الطلب
+            </button>
+          </form>
+
+          <div id="order-tracking-result" class="hidden"></div>
+
+          <!-- Recent Orders Quick Reference List for Testing -->
+          <div class="pt-4 border-t border-gray-100">
+            <h3 class="text-xs font-extrabold text-gray-500 uppercase mb-3">الطلبات المسجلة في الجلسة الحالية (للاختبار السريع)</h3>
+            <div id="session-orders-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: STORE LOCATOR & MULTI-BRANCH INVENTORY                        -->
+    <!-- ===================================================================== -->
+    <section id="view-stores" class="app-view hidden py-8 sm:py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="border-b border-gray-200 pb-5">
+          <span class="text-xs font-extrabold text-redsRed uppercase tracking-wider">STORE LOCATOR & BRANCH INVENTORY</span>
+          <h1 class="text-2xl sm:text-4xl font-black text-redsBlack mt-1">دليل الفروع وفحص مخزون الفرع</h1>
+          <div class="mt-3 p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-950 leading-relaxed">
+            <strong>ملاحظة حوكمة البيانات:</strong> المناطق التالية تمثل مراجع جغرافية تاريخية عامة معلنة لـ REDS (مثل دار السلام، البساتين، فيصل، شبرا، مدينة نصر، لبنان، المنيب، الخصوص، عين شمس، حلوان، الهرم، المهندسين، شبرا الخيمة، المنصورة، إيتاي البارود، المعادي، رمسيس، دسوق، العمرانية، ميامي الإسكندرية). لا يتم اعتبار أي فرع نشطاً بشكل مباشر قبل التحقق الإداري وتأكيد حالته من لوحة الإدارة.
+          </div>
+        </div>
+
+        <!-- Branch Search & Governorate Filters -->
+        <div class="bg-redsGrayLight p-4 sm:p-5 rounded-2xl border border-gray-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <input id="branch-search-input" type="text" placeholder="ابحث بالفرع أو المنطقة..." class="bg-white border border-gray-200 rounded-xl px-3.5 py-2 text-xs font-bold outline-none focus:border-redsBlack" />
+          <select id="branch-gov-filter" class="bg-white border border-gray-200 rounded-xl px-3.5 py-2 text-xs font-bold outline-none focus:border-redsBlack">
+            <option value="all">جميع المحافظات</option>
+          </select>
+          <select id="branch-status-filter" class="bg-white border border-gray-200 rounded-xl px-3.5 py-2 text-xs font-bold outline-none focus:border-redsBlack">
+            <option value="all">جميع حالات التحقق</option>
+            <option value="verified_active">تم التحقق — نشط (Verified Active)</option>
+            <option value="historical_unverified">مرجع تاريخي — بانتظار التحقق الإداري</option>
+          </select>
+          <button type="button" onclick="switchView('admin')" class="px-4 py-2 rounded-xl bg-redsBlack text-white text-xs font-extrabold hover:bg-redsRed transition">
+            إدارة وتفعيل الفروع في الأدمن
+          </button>
+        </div>
+
+        <!-- Branch Inventory Lookup Widget -->
+        <div class="bg-white rounded-3xl border border-gray-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <h2 class="text-lg font-black text-redsBlack flex items-center gap-2">
+            <i class="fa-solid fa-boxes-stacked text-redsRed"></i>
+            <span>فحص توفر منتج ومقاس ولون داخل فرع محدد (Confirmed Branch Stock)</span>
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] font-extrabold mb-1">المنتج</label>
+              <select id="inv-check-product" onchange="renderBranchStockResult()" class="w-full bg-redsGrayLight border border-gray-200 rounded-xl px-3 py-2 text-xs font-bold"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold mb-1">اللون</label>
+              <select id="inv-check-color" onchange="renderBranchStockResult()" class="w-full bg-redsGrayLight border border-gray-200 rounded-xl px-3 py-2 text-xs font-bold"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold mb-1">المقاس</label>
+              <select id="inv-check-size" onchange="renderBranchStockResult()" class="w-full bg-redsGrayLight border border-gray-200 rounded-xl px-3 py-2 text-xs font-bold">
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="2XL">2XL</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold mb-1">الفرع</label>
+              <select id="inv-check-branch" onchange="renderBranchStockResult()" class="w-full bg-redsGrayLight border border-gray-200 rounded-xl px-3 py-2 text-xs font-bold"></select>
+            </div>
+          </div>
+          <div id="branch-stock-result-box" class="p-4 rounded-2xl bg-redsGrayLight border border-gray-200 text-xs font-bold"></div>
+        </div>
+
+        <!-- Branches Grid + Map Preview -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div id="branches-directory-grid" class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+          <!-- Selected Branch Map & Details Card -->
+          <div class="lg:col-span-4">
+            <div id="selected-branch-map-panel" class="bg-redsBlack text-white rounded-3xl p-5 sm:p-6 space-y-4 sticky top-28">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-redsRed text-white">MAP & BRANCH DETAILS</span>
+              <h3 id="map-panel-title" class="text-xl font-black">اختر فرعاً لعرض الإحداثيات والاتجاهات</h3>
+              <p id="map-panel-address" class="text-xs text-gray-300 leading-relaxed"></p>
+              <div id="map-panel-coords" class="text-xs font-mono bg-white/10 p-3 rounded-xl text-gray-200"></div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <a id="map-panel-gmaps-link" href="https://maps.google.com/?q=Cairo,Egypt" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-white text-redsBlack font-extrabold text-xs hover:bg-redsGrayLight transition">
+                  <i class="fa-solid fa-location-arrow me-1"></i>
+                  <span>الاتجاهات (Google Maps)</span>
+                </a>
+                <button id="map-panel-whatsapp-btn" type="button" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: ADMIN DASHBOARD, ROLE PERMISSIONS, DB SCHEMA & SHOPIFY ARCH    -->
+    <!-- ===================================================================== -->
+    <section id="view-admin" class="app-view hidden py-8 sm:py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <!-- Admin Top Bar & Role Switcher -->
+        <div class="bg-redsBlack text-white rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-redsRed text-[11px] font-extrabold">ADMIN & SYSTEM CONSOLE</span>
+              <span id="active-role-badge" class="px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-bold">Super Admin</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black mt-2">لوحة إدارة REDS والمعمارية التقنية</h1>
+            <p class="text-xs text-gray-300 mt-1">إدارة المنتجات، الفئات، المخزون، الطلبات، الفواتير، الصلاحيات، تكامل Shopify، وقاعدة البيانات.</p>
+          </div>
+
+          <!-- Role Switcher -->
+          <div class="flex flex-col sm:items-end gap-1.5">
+            <label for="admin-role-select" class="text-[11px] font-bold text-gray-300">تبديل الدور والصلاحيات (RBAC):</label>
+            <select id="admin-role-select" onchange="changeAdminRole(this.value)" class="bg-white text-redsBlack font-extrabold text-xs rounded-xl px-3.5 py-2.5 outline-none">
+              <option value="super_admin">Super Admin (صلاحيات كاملة)</option>
+              <option value="store_manager">Store Manager (إدارة المنتجات والطلبات)</option>
+              <option value="branch_manager">Branch Manager (إدارة مخزون الفرع)</option>
+              <option value="customer_service">Customer Service (الطلبات والاستفسارات)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Role Permission Notice -->
+        <div id="role-permission-banner" class="p-4 rounded-2xl bg-redsGrayLight border border-gray-200 text-xs font-bold text-redsGrayDark"></div>
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-gray-200">
+            <span class="text-xs text-gray-500 font-bold">إجمالي المبيعات (EGP)</span>
+            <div id="kpi-total-sales" class="text-2xl font-black text-redsBlack mt-1">0 EGP</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-gray-200">
+            <span class="text-xs text-gray-500 font-bold">إجمالي الطلبات</span>
+            <div id="kpi-total-orders" class="text-2xl font-black text-redsBlack mt-1">0</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-gray-200">
+            <span class="text-xs text-gray-500 font-bold">الطلبات قيد الانتظار</span>
+            <div id="kpi-pending-orders" class="text-2xl font-black text-redsRed mt-1">0</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-gray-200">
+            <span class="text-xs text-gray-500 font-bold">منتجات منخفضة المخزون</span>
+            <div id="kpi-low-stock" class="text-2xl font-black text-amber-600 mt-1">0</div>
+          </div>
+        </div>
+
+        <!-- Admin Sub-Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto custom-scroll pb-1">
+          <button type="button" onclick="switchAdminTab('products')" class="admin-subtab px-4 py-2 rounded-xl bg-redsBlack text-white text-xs font-extrabold whitespace-nowrap">المنتجات والفئات</button>
+          <button type="button" onclick="switchAdminTab('inventory')" class="admin-subtab px-4 py-2 rounded-xl bg-redsGrayLight text-redsBlack text-xs font-extrabold whitespace-nowrap">نقل وتعديل المخزون</button>
+          <button type="button" onclick="switchAdminTab('orders')" class="admin-subtab px-4 py-2 rounded-xl bg-redsGrayLight text-redsBlack text-xs font-extrabold whitespace-nowrap">إدارة الطلبات والفواتير</button>
+          <button type="button" onclick="switchAdminTab('branches')" class="admin-subtab px-4 py-2 rounded-xl bg-redsGrayLight text-redsBlack text-xs font-extrabold whitespace-nowrap">إدارة الفروع والكوبونات</button>
+          <button type="button" onclick="switchAdminTab('architecture')" class="admin-subtab px-4 py-2 rounded-xl bg-redsGrayLight text-redsBlack text-xs font-extrabold whitespace-nowrap">Shopify + الأمان + 23 جدول DB</button>
+        </div>
+
+        <!-- ADMIN TAB 1: PRODUCTS & CATEGORIES -->
+        <div id="admin-tab-products" class="admin-panel space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Create / Edit Product Form -->
+            <form id="admin-product-form" class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-3xl border border-gray-200 space-y-4 h-fit">
+              <div class="flex items-center justify-between">
+                <h3 id="admin-prod-form-title" class="text-base font-black text-redsBlack">إضافة منتج جديد</h3>
+                <button type="button" onclick="resetAdminProductForm()" class="text-xs font-bold text-gray-500 hover:text-redsRed">جديد</button>
+              </div>
+              <input id="adm-prod-id" type="hidden" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-extrabold mb-1">الاسم بالعربية *</label>
+                  <input id="adm-prod-name-ar" type="text" required placeholder="قميص كتان..." class="w-full bg-redsGrayLight rounded-xl px-3 py-2 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-extrabold mb-1">الاسم بالإنجليزية *</label>
+                  <input id="adm-prod-name-en" type="text" required placeholder="Linen-Style Shirt..." class="w-full bg-redsGrayLight rounded-xl px-3 py-2 text-xs font-bold" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-extrabold mb-1">SKU *</label>
+                  <input id="adm-prod-sku" type="text" required placeholder="RDS-SH-006" class="w-full bg-redsGrayLight rounded-xl px-3 py-2 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-extrabold mb-1">السعر (EGP) *</label>
+                  <input id="adm-prod-price" type="number" required min="1" value="325" class="w-full bg-redsGrayLight rounded-xl px-3 py-2 text-xs font-bold" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-extrabold mb-1">سعر المقارنة (اختياري)</label>
+                  <input id="adm-prod-compare" type="number" min="0" placeholder="390" class="w-full bg-redsGrayLight rounded-xl px-3 py-2 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-extrabold mb-1">الفئة</label>
+                  <select id="adm-prod-category" class="w-full bg-redsGrayLight rounded-xl px-3 py-2 text-xs font-bold">
+                    <option value="shirts">قمصان (Shirts)</option>
+                    <option value="t-shirts">تيشيرتات (T-Shirts)</option>
+                    <option value="pants">بناطيل (Pants)</option>
+                    <option value="hoodies">هوديز (Hoodies)</option>
+                    <option value="jackets">جاكيتات (Jackets)</option>
+                    <option value="shorts">شورتات (Shorts)</option>
+                    <option value="matching-sets">أطقم متناسقة (Matching Sets)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-extrabold mb-1">الخامة (Fabric)</label>
+                  <input id="adm-prod-fabric" type="text" value="Cotton" class="w-full bg-redsGrayLight rounded-xl px-3 py-2 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-extrabold mb-1">قصة المنتج (Fit)</label>
+                  <input id="adm-prod-fit" type="text" value="Regular Fit" class="w-full bg-redsGrayLight rounded-xl px-3 py-2 text-xs font-bold" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-extrabold mb-1">الوصف</label>
+                <textarea id="adm-prod-desc" rows="2" class="w-full bg-redsGrayLight rounded-xl px-3 py-2 text-xs">Regular-fit shirt, linen-style fabric description, collar, long sleeves with button cuffs, and front button closure.</textarea>
+              </div>
+              <div class="flex flex-wrap gap-4 text-xs font-bold">
+                <label class="flex items-center gap-1.5"><input id="adm-prod-new" type="checkbox" class="accent-redsRed" /><span>وصل حديثاً</span></label>
+                <label class="flex items-center gap-1.5"><input id="adm-prod-bestseller" type="checkbox" checked class="accent-redsRed" /><span>الأكثر مبيعاً</span></label>
+                <label class="flex items-center gap-1.5"><input id="adm-prod-active" type="checkbox" checked class="accent-redsRed" /><span>منشور (Active)</span></label>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-redsBlack hover:bg-redsRed text-white font-extrabold text-xs transition">
+                حفظ المنتج وتحديث الكتالوج
+              </button>
+            </form>
+
+            <!-- Products Table -->
+            <div class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-3xl border border-gray-200 overflow-x-auto">
+              <h3 class="text-base font-black text-redsBlack mb-4">قائمة المنتجات المسجلة</h3>
+              <table class="w-full text-xs text-start border-collapse">
+                <thead>
+                  <tr class="border-b border-gray-200 text-gray-500">
+                    <th class="py-2.5 text-start">المنتج / SKU</th>
+                    <th class="py-2.5 text-start">الفئة</th>
+                    <th class="py-2.5 text-start">السعر</th>
+                    <th class="py-2.5 text-start">إجمالي المخزون</th>
+                    <th class="py-2.5 text-end">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-products-tbody" class="divide-y divide-gray-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 2: STOCK TRANSFER & ADJUSTMENT -->
+        <div id="admin-tab-inventory" class="admin-panel hidden bg-white p-5 sm:p-6 rounded-3xl border border-gray-200 space-y-6">
+          <h3 class="text-lg font-black text-redsBlack">نقل المخزون بين الفروع، التعديل، وتسجيل التالف (Stock Movements)</h3>
+          <form id="stock-movement-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 bg-redsGrayLight p-4 rounded-2xl border border-gray-200">
+            <select id="mov-type" class="bg-white rounded-xl px-3 py-2 text-xs font-bold border border-gray-200">
+              <option value="transfer">نقل بين الفروع (Transfer)</option>
+              <option value="adjust">تعديل رصيد (Adjust)</option>
+              <option value="damaged">تسجيل تالف (Damaged)</option>
+            </select>
+            <select id="mov-product" class="bg-white rounded-xl px-3 py-2 text-xs font-bold border border-gray-200"></select>
+            <select id="mov-size" class="bg-white rounded-xl px-3 py-2 text-xs font-bold border border-gray-200">
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+              <option value="2XL">2XL</option>
+            </select>
+            <select id="mov-from-branch" class="bg-white rounded-xl px-3 py-2 text-xs font-bold border border-gray-200"></select>
+            <select id="mov-to-branch" class="bg-white rounded-xl px-3 py-2 text-xs font-bold border border-gray-200"></select>
+            <div class="flex gap-2">
+              <input id="mov-qty" type="number" min="1" value="5" class="w-20 bg-white rounded-xl px-2.5 py-2 text-xs font-bold border border-gray-200" />
+              <button type="submit" class="flex-1 bg-redsRed hover:bg-redsRedHover text-white rounded-xl px-3 py-2 text-xs font-extrabold">تنفيذ</button>
+            </div>
+          </form>
+
+          <div>
+            <h4 class="text-xs font-extrabold text-gray-500 uppercase mb-2">سجل حركات المخزون (stock_movements)</h4>
+            <div id="stock-movements-log" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 3: ORDER MANAGEMENT & PRINTABLE INVOICE -->
+        <div id="admin-tab-orders" class="admin-panel hidden bg-white p-5 sm:p-6 rounded-3xl border border-gray-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h3 class="text-lg font-black text-redsBlack">إدارة الطلبات وتحديث الحالات والطباعة</h3>
+            <input id="admin-order-search" type="text" placeholder="بحث برقم الطلب أو اسم العميل أو الهاتف..." class="bg-redsGrayLight rounded-xl px-3.5 py-2 text-xs font-bold w-full sm:w-72" />
+          </div>
+          <div id="admin-orders-container" class="space-y-3"></div>
+          <!-- Printable Invoice Container -->
+          <div id="printable-invoice-box" class="hidden border-2 border-redsBlack rounded-2xl p-6 bg-white space-y-4 mt-6"></div>
+        </div>
+
+        <!-- ADMIN TAB 4: BRANCH VERIFICATION & COUPONS -->
+        <div id="admin-tab-branches" class="admin-panel hidden bg-white p-5 sm:p-6 rounded-3xl border border-gray-200 space-y-6">
+          <div>
+            <h3 class="text-lg font-black text-redsBlack mb-2">التحقق الإداري من الفروع التاريخية وتفعيلها</h3>
+            <p class="text-xs text-gray-500 mb-4">قم بتأكيد حالة التحقق لأي فرع قبل اعتماده كفرع نشط موثق.</p>
+            <div id="admin-branches-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+          <div class="pt-4 border-t border-gray-200">
+            <h4 class="text-sm font-black text-redsBlack mb-2">أكواد الخصم الفعالة (Coupons)</h4>
+            <div class="flex flex-wrap gap-3 text-xs">
+              <span class="px-3 py-1.5 rounded-xl bg-redsGrayLight font-extrabold">REDS10 — خصم 10%</span>
+              <span class="px-3 py-1.5 rounded-xl bg-redsGrayLight font-extrabold">LINEN50 — خصم 50 EGP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 5: SHOPIFY INTEGRATION, SECURITY & 23-TABLE DATABASE SCHEMA -->
+        <div id="admin-tab-architecture" class="admin-panel hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Shopify Integration & Security Checklist -->
+            <div class="bg-white p-5 sm:p-6 rounded-3xl border border-gray-200 space-y-3">
+              <h3 class="text-base font-black text-redsBlack">معمارية التكامل مع Shopify والأمان</h3>
+              <ul class="text-xs text-redsGrayDark space-y-2 leading-relaxed list-disc ps-4">
+                <li><strong>التكامل مع متجر REDS الحالي:</strong> فحص الكتالوج والمقاسات والسياسات قبل بناء الواجهة المخصصة المتصلة بالـ Backend، مع تجنب إنشاء متجر مكرر منفصل.</li>
+                <li><strong>إخفاء المفاتيح الحساسة:</strong> عدم تضمين Private Admin Tokens أو أسرار الدفع داخل كود الواجهة الأمامية (Frontend).</li>
+                <li><strong>الصلاحيات والتحقق:</strong> تطبيق RBAC للأدوار الأربعة والتحقق من توفر المقاس واللون والمخزون قبل إتمام الطلب.</li>
+                <li><strong>SEO والأداء:</strong> دعم العربية (RTL / Cairo) والإنجليزية (LTR / Montserrat)، عملة EGP، Open Graph، وبيانات المنتجات المهيكلة.</li>
+              </ul>
+            </div>
+
+            <!-- 23 Required Database Tables -->
+            <div class="bg-white p-5 sm:p-6 rounded-3xl border border-gray-200 space-y-3">
+              <h3 class="text-base font-black text-redsBlack">مخطط قاعدة البيانات (23 جدولاً مطلوباً)</h3>
+              <div id="db-tables-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px] font-mono"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ACCOUNT VIEW (CUSTOMER PROFILE & WISHLIST SUMMARY)                      -->
+    <!-- ===================================================================== -->
+    <section id="view-account" class="app-view hidden py-8 sm:py-12">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="bg-redsGrayLight rounded-3xl p-6 sm:p-8 border border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold text-redsRed uppercase">CUSTOMER ACCOUNT</span>
+            <h1 class="text-2xl sm:text-3xl font-black text-redsBlack mt-1">حسابي — REDS Egypt</h1>
+            <p class="text-xs text-gray-600 mt-1">عرض سجل طلباتك، المفضلة، والانتقال السريع لتتبع الشحنات.</p>
+          </div>
+          <button type="button" onclick="switchView('checkout')" class="px-5 py-2.5 rounded-xl bg-redsBlack text-white text-xs font-extrabold">
+            تتبع الطلبات
+          </button>
+        </div>
+        <div id="account-orders-summary" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SECTION 16: FOOTER -->
+  <footer class="bg-redsBlack text-white border-t border-white/10 pt-12 pb-24 sm:pb-12 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <div class="space-y-3">
+          <div class="text-2xl font-black tracking-wider flex items-center gap-1.5">
+            <span>REDS</span>
+            <span class="w-2 h-2 rounded-full bg-redsRed"></span>
+          </div>
+          <p class="text-xs text-gray-300 leading-relaxed">
+            ستايلك يبدأ من REDS — Fashion For Everyone. منصة أزياء كاجوال مصرية بعملة الجنيه المصري (EGP).
+          </p>
+          <div class="flex items-center gap-3 pt-1 text-sm">
+            <a href="https://redsclo.com/" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg bg-white/10 hover:bg-redsRed transition" title="redsclo.com">
+              <i class="fa-solid fa-globe"></i>
+            </a>
+            <a href="https://www.instagram.com/reds_clothes_brand/" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg bg-white/10 hover:bg-redsRed transition" title="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <h4 class="font-extrabold text-sm text-white mb-2">أقسام المتجر</h4>
+          <button type="button" onclick="navigateCategory('shirts', 'catalog')" class="block text-gray-300 hover:text-white">قمصان الكتان (325 EGP)</button>
+          <button type="button" onclick="navigateCategory('all', 'catalog')" class="block text-gray-300 hover:text-white">تسوق الكل</button>
+          <button type="button" onclick="switchView('stores')" class="block text-gray-300 hover:text-white">دليل الفروع ومخزون الفروع</button>
+          <button type="button" onclick="switchView('checkout')" class="block text-gray-300 hover:text-white">تتبع الطلبات</button>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <h4 class="font-extrabold text-sm text-white mb-2">السياسات والمساعدة</h4>
+          <button type="button" onclick="openSizeGuideModal('shirts')" class="block text-gray-300 hover:text-white">دليل المقاسات وكيفية القياس</button>
+          <button type="button" onclick="openPolicyModal('shipping')" class="block text-gray-300 hover:text-white">سياسة الشحن (Shipping Policy)</button>
+          <button type="button" onclick="openPolicyModal('returns')" class="block text-gray-300 hover:text-white">الاستبدال والاسترجاع (Return & Exchange)</button>
+          <button type="button" onclick="openPolicyModal('privacy')" class="block text-gray-300 hover:text-white">الخصوصية والشروط (Privacy & Terms)</button>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <h4 class="font-extrabold text-sm text-white mb-2">التواصل والنظام</h4>
+          <p class="text-gray-300">الموقع الرسمي: redsclo.com</p>
+          <p class="text-gray-300">إنستغرام: @reds_clothes_brand</p>
+          <button type="button" onclick="switchView('admin')" class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-redsRed text-white font-bold transition">
+            <i class="fa-solid fa-sliders"></i>
+            <span>لوحة الإدارة والنظام</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-gray-400">
+        <span>© 2026 REDS — ستايلك يبدأ من REDS • Fashion For Everyone</span>
+        <span>Currency: EGP • RTL / LTR Supported</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- PRODUCT DETAIL MODAL (IMAGE GALLERY, ZOOM, VARIANTS, WHATSAPP, ETC.)  -->
+  <!-- ===================================================================== -->
+  <div id="product-detail-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white text-redsBlack rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl my-auto border border-gray-200">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200">
+        <div class="flex items-center gap-2">
+          <span id="pdm-sku" class="text-xs font-mono font-bold bg-redsGrayLight px-2.5 py-1 rounded-lg"></span>
+          <span id="pdm-stock-status" class="text-xs font-extrabold px-2.5 py-1 rounded-lg"></span>
+        </div>
+        <button type="button" onclick="closeProductModal()" class="p-2 rounded-xl hover:bg-redsGrayLight text-gray-600 hover:text-redsBlack">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div id="pdm-body" class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6 max-h-[82vh] overflow-y-auto custom-scroll"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SIZE GUIDE & BODY MEASUREMENT POPUP MODAL                             -->
+  <!-- ===================================================================== -->
+  <div id="size-guide-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white text-redsBlack rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl my-auto border border-gray-200">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200 bg-redsGrayLight">
+        <h3 class="text-base sm:text-lg font-black flex items-center gap-2">
+          <i class="fa-solid fa-ruler-horizontal text-redsRed"></i>
+          <span>دليل المقاسات وكيفية قياس الجسم</span>
+        </h3>
+        <button type="button" onclick="closeSizeGuideModal()" class="p-2 rounded-xl hover:bg-gray-200">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5 max-h-[80vh] overflow-y-auto custom-scroll">
+        <!-- Chart Category Switcher -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="renderSizeChart('shirts')" class="sg-cat-btn px-3.5 py-1.5 rounded-xl bg-redsBlack text-white text-xs font-extrabold">Shirts (قمصان)</button>
+          <button type="button" onclick="renderSizeChart('t-shirts')" class="sg-cat-btn px-3.5 py-1.5 rounded-xl bg-redsGrayLight text-xs font-bold">T-Shirts</button>
+          <button type="button" onclick="renderSizeChart('pants')" class="sg-cat-btn px-3.5 py-1.5 rounded-xl bg-redsGrayLight text-xs font-bold">Pants</button>
+          <button type="button" onclick="renderSizeChart('hoodies')" class="sg-cat-btn px-3.5 py-1.5 rounded-xl bg-redsGrayLight text-xs font-bold">Hoodies</button>
+          <button type="button" onclick="renderSizeChart('jackets')" class="sg-cat-btn px-3.5 py-1.5 rounded-xl bg-redsGrayLight text-xs font-bold">Jackets</button>
+        </div>
+
+        <div id="size-chart-table-wrap" class="overflow-x-auto"></div>
+
+        <!-- How to Measure Body Guide -->
+        <div class="p-4 rounded-2xl bg-redsGrayLight border border-gray-200 space-y-2 text-xs leading-relaxed">
+          <h4 class="font-black text-sm text-redsBlack">كيفية أخذ قياسات الجسم بدقة (سم):</h4>
+          <p><strong>الصدر (Chest):</strong> لفّ شريط القياس أفقياً حول أعرض نقطة في الصدر مع إبقاء الذراعين مسترخيين.</p>
+          <p><strong>الكتف (Shoulder):</strong> قِس المسافة من طرف الكتف الأيسر إلى طرف الكتف الأيمن عبر أعلى الظهر.</p>
+          <p><strong>الخصر (Waist) والورك (Hips):</strong> قِس محيط الخصر الطبيعي ثم محيط أوسع منطقة في الوركين.</p>
+          <p><strong>الطول (Length) وطول الكم (Sleeve):</strong> قِس من أعلى نقطة قرب الكتف حتى نهاية القطعة، ومن الكتف حتى الرسغ.</p>
+          <p class="text-[11px] text-gray-600 pt-1">ملاحظة: يتم استخراج القياسات الفعلية من مواصفات كل منتج محدد ولا يُفترض تطابق جميع المنتجات.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER CART DRAWER                                                -->
+  <!-- ===================================================================== -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 bg-black/60 flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl">
+      <div class="p-5 border-b border-gray-200 flex items-center justify-between">
+        <h3 class="font-black text-base flex items-center gap-2">
+          <i class="fa-solid fa-bag-shopping text-redsRed"></i>
+          <span>سلة التسوق</span>
+        </h3>
+        <button type="button" onclick="closeCartDrawer()" class="p-2 rounded-xl hover:bg-redsGrayLight">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="drawer-cart-items" class="flex-1 overflow-y-auto custom-scroll p-5 space-y-3"></div>
+
+      <div class="p-5 border-t border-gray-200 bg-redsGrayLight space-y-3">
+        <div class="flex justify-between text-sm font-black">
+          <span>المجموع الفرعي</span>
+          <span id="drawer-cart-subtotal" class="text-redsRed">0 EGP</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="closeCartDrawer(); switchView('checkout')" class="py-3 px-4 rounded-xl bg-redsBlack text-white font-extrabold text-xs hover:bg-redsRed transition">
+            إتمام الطلب (Checkout)
+          </button>
+          <button type="button" onclick="closeCartDrawer(); switchView('catalog')" class="py-3 px-4 rounded-xl bg-white border border-gray-300 text-redsBlack font-extrabold text-xs hover:border-redsBlack transition">
+            متابعة التسوق
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- WISHLIST & POLICY MODAL                                               -->
+  <!-- ===================================================================== -->
+  <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 space-y-4 shadow-2xl border border-gray-200">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+        <h3 id="info-modal-title" class="text-lg font-black text-redsBlack"></h3>
+        <button type="button" onclick="closeInfoModal()" class="p-2 rounded-xl hover:bg-redsGrayLight">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="info-modal-body" class="text-xs sm:text-sm text-redsGrayDark space-y-3 max-h-[65vh] overflow-y-auto custom-scroll"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP BUTTON (CONFIGURABLE BUSINESS NUMBER) -->
+  <a
+    id="floating-whatsapp-btn"
+    href="https://wa.me/201000000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20REDS"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp Support"
+    class="fixed bottom-5 end-5 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xl flex items-center justify-center text-2xl transition hover:scale-105 no-print"
+    title="تواصل مع REDS عبر واتساب"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION STATE, DATA & INTERACTIVE LOGIC                           -->
+  <!-- ===================================================================== -->
+  <script>
+    // Configurable WhatsApp business number (update via config or admin)
+    const WHATSAPP_BUSINESS_NUMBER = '201000000000';
+
+    // Announcements for Section 1
+    const ANNOUNCEMENTS = {
+      ar: [
+        'ستايلك يبدأ من REDS — قمصان كتان متوفرة الآن بسعر 325 ج.م (أبيض، أزرق، أسود، بيج، زيتي)',
+        'مقاسات M, L, XL, 2XL — توصيل لمحافظات مصر والدفع عند الاستلام أو أونلاين',
+        'استخدم كود REDS10 لخصم 10% أو LINEN50 لخصم 50 ج.م عند إتمام الطلب'
+      ],
+      en: [
+        'Style Starts With REDS — Linen-style shirts listed at EGP 325 (White, Blue, Black, Beige, Olive)',
+        'Available in M, L, XL, 2XL — Egypt shipping with Cash on Delivery & online options',
+        'Use code REDS10 for 10% off or LINEN50 for EGP 50 off at checkout'
+      ]
+    };
+
+    // Published Categories (only categories with active products are published on Storefront)
+    const INITIAL_CATEGORIES = [
+      { id: 'shirts', nameAr: 'قمصان الكتان', nameEn: 'Linen-Style Shirts', descAr: '5 ألوان أساسية بسعر 325 ج.م بمقاسات M–2XL', descEn: '5 core colors at EGP 325 in M–2XL', active: true },
+      { id: 't-shirts', nameAr: 'تيشيرتات', nameEn: 'T-Shirts', descAr: 'فئة توسعية مقترحة — تُنشر فور إضافة منتجات فعلية', descEn: 'Planned expansion category — published once products exist', active: true },
+      { id: 'pants', nameAr: 'بناطيل', nameEn: 'Trousers & Pants', descAr: 'فئة توسعية مقترحة — تُنشر فور إضافة منتجات فعلية', descEn: 'Planned expansion category — published once products exist', active: true },
+      { id: 'hoodies', nameAr: 'هوديز وسويت شيرت', nameEn: 'Hoodies & Sweatshirts', descAr: 'فئة توسعية مقترحة — تُنشر فور إضافة منتجات فعلية', descEn: 'Planned expansion category — published once products exist', active: true },
+      { id: 'jackets', nameAr: 'جاكيتات', nameEn: 'Jackets', descAr: 'فئة توسعية مقترحة — تُنشر فور إضافة منتجات فعلية', descEn: 'Planned expansion category — published once products exist', active: true },
+      { id: 'shorts', nameAr: 'شورتات', nameEn: 'Shorts', descAr: 'فئة توسعية مقترحة — تُنشر فور إضافة منتجات فعلية', descEn: 'Planned expansion category — published once products exist', active: true },
+      { id: 'matching-sets', nameAr: 'أطقم متناسقة', nameEn: 'Matching Sets', descAr: 'فئة توسعية مقترحة — تُنشر فور إضافة منتجات فعلية', descEn: 'Planned expansion category — published once products exist', active: true }
+    ];
+
+    // 5 Publicly Listed Linen-Style Shirts at EGP 325, sizes M, L, XL, 2XL
+    // Published description: Regular-fit shirt, linen-style fabric description, collar, long sleeves with button cuffs, and front button closure. Fabric: Cotton.
+    const INITIAL_PRODUCTS = [
+      {
+        id: 'prod-linen-white',
+        sku: 'RDS-LN-WHT-01',
+        barcode: '6221000000011',
+        nameAr: 'قميص كتان أبيض',
+        nameEn: 'White Linen-Style Shirt',
+        category: 'shirts',
+        price: 325,
+        compareAtPrice: 375,
+        isNew: true,
+        isBestSeller: true,
+        popularity: 98,
+        salesCount: 142,
+        active: true,
+        fabric: 'Cotton',
+        fit: 'Regular Fit',
+        colorNameAr: 'أبيض',
+        colorNameEn: 'White',
+        colorHex: '#F7F7F5',
+        shirtStroke: '#111111',
+        description: 'Regular-fit shirt, linen-style fabric description, collar, long sleeves with button cuffs, and front button closure.',
+        descriptionAr: 'قميص بقصة Regular Fit ووصف خامة بنمط الكتان، بياقة وأكمام طويلة بأزرار وإغلاق أمامي بأزرار. الخامة المسجلة: Cotton.',
+        sizes: ['M', 'L', 'XL', '2XL'],
+        stockBySize: { M: 14, L: 18, XL: 12, '2XL': 7 },
+        branchStock: {
+          'br-nasr-city': { M: 5, L: 6, XL: 4, '2XL': 2 },
+          'br-maadi': { M: 4, L: 5, XL: 3, '2XL': 2 },
+          'br-mohandessin': { M: 3, L: 4, XL: 3, '2XL': 2 },
+          'br-mansoura': { M: 2, L: 3, XL: 2, '2XL': 1 }
+        },
+        measurements: {
+          M: { chest: '104 cm', shoulder: '44 cm', waist: '100 cm', hips: '104 cm', length: '72 cm', sleeve: '62 cm' },
+          L: { chest: '110 cm', shoulder: '46 cm', waist: '106 cm', hips: '110 cm', length: '74 cm', sleeve: '63 cm' },
+          XL: { chest: '116 cm', shoulder: '48 cm', waist: '112 cm', hips: '116 cm', length: '76 cm', sleeve: '64 cm' },
+          '2XL': { chest: '122 cm', shoulder: '50 cm', waist: '118 cm', hips: '122 cm', length: '78 cm', sleeve: '65 cm' }
+        }
+      },
+      {
+        id: 'prod-linen-blue',
+        sku: 'RDS-LN-BLU-02',
+        barcode: '6221000000028',
+        nameAr: 'قميص كتان أزرق',
+        nameEn: 'Blue Linen-Style Shirt',
+        category: 'shirts',
+        price: 325,
+        compareAtPrice: null,
+        isNew: true,
+        isBestSeller: true,
+        popularity: 95,
+        salesCount: 128,
+        active: true,
+        fabric: 'Cotton',
+        fit: 'Regular Fit',
+        colorNameAr: 'أزرق',
+        colorNameEn: 'Blue',
+        colorHex: '#2563EB',
+        shirtStroke: '#111111',
+        description: 'Regular-fit shirt, linen-style fabric description, collar, long sleeves with button cuffs, and front button closure.',
+        descriptionAr: 'قميص كتان أزرق بقصة Regular Fit وياقة وأكمام طويلة بأزرار وإغلاق أمامي بأزرار. الخامة المسجلة: Cotton.',
+        sizes: ['M', 'L', 'XL', '2XL'],
+        stockBySize: { M: 11, L: 15, XL: 9, '2XL': 4 },
+        branchStock: {
+          'br-nasr-city': { M: 4, L: 5, XL: 3, '2XL': 1 },
+          'br-maadi': { M: 3, L: 4, XL: 3, '2XL': 1 },
+          'br-mohandessin': { M: 2, L: 3, XL: 2, '2XL': 1 },
+          'br-mansoura': { M: 2, L: 3, XL: 1, '2XL': 1 }
+        },
+        measurements: {
+          M: { chest: '104 cm', shoulder: '44 cm', waist: '100 cm', hips: '104 cm', length: '72 cm', sleeve: '62 cm' },
+          L: { chest: '110 cm', shoulder: '46 cm', waist: '106 cm', hips: '110 cm', length: '74 cm', sleeve: '63 cm' },
+          XL: { chest: '116 cm', shoulder: '48 cm', waist: '112 cm', hips: '116 cm', length: '76 cm', sleeve: '64 cm' },
+          '2XL': { chest: '122 cm', shoulder: '50 cm', waist: '118 cm', hips: '122 cm', length: '78 cm', sleeve: '65 cm' }
+        }
+      },
+      {
+        id: 'prod-linen-black',
+        sku: 'RDS-LN-BLK-03',
+        barcode: '6221000000035',
+        nameAr: 'قميص كتان أسود',
+        nameEn: 'Black Linen-Style Shirt',
+        category: 'shirts',
+        price: 325,
+        compareAtPrice: 375,
+        isNew: false,
+        isBestSeller: true,
+        popularity: 99,
+        salesCount: 165,
+        active: true,
+        fabric: 'Cotton',
+        fit: 'Regular Fit',
+        colorNameAr: 'أسود',
+        colorNameEn: 'Black',
+        colorHex: '#18181B',
+        shirtStroke: '#111111',
+        description: 'Regular-fit shirt, linen-style fabric description, collar, long sleeves with button cuffs, and front button closure.',
+        descriptionAr: 'قميص كتان أسود بقصة Regular Fit وياقة وأكمام طويلة بأزرار وإغلاق أمامي بأزرار. الخامة المسجلة: Cotton.',
+        sizes: ['M', 'L', 'XL', '2XL'],
+        stockBySize: { M: 16, L: 19, XL: 14, '2XL': 8 },
+        branchStock: {
+          'br-nasr-city': { M: 5, L: 6, XL: 5, '2XL': 3 },
+          'br-maadi': { M: 4, L: 5, XL: 4, '2XL': 2 },
+          'br-mohandessin': { M: 4, L: 4, XL: 3, '2XL': 2 },
+          'br-mansoura': { M: 3, L: 4, XL: 2, '2XL': 1 }
+        },
+        measurements: {
+          M: { chest: '104 cm', shoulder: '44 cm', waist: '100 cm', hips: '104 cm', length: '72 cm', sleeve: '62 cm' },
+          L: { chest: '110 cm', shoulder: '46 cm', waist: '106 cm', hips: '110 cm', length: '74 cm', sleeve: '63 cm' },
+          XL: { chest: '116 cm', shoulder: '48 cm', waist: '112 cm', hips: '116 cm', length: '76 cm', sleeve: '64 cm' },
+          '2XL': { chest: '122 cm', shoulder: '50 cm', waist: '118 cm', hips: '122 cm', length: '78 cm', sleeve: '65 cm' }
+        }
+      },
+      {
+        id: 'prod-linen-beige',
+        sku: 'RDS-LN-BGE-04',
+        barcode: '6221000000042',
+        nameAr: 'قميص كتان بيج',
+        nameEn: 'Beige Linen-Style Shirt',
+        category: 'shirts',
+        price: 325,
+        compareAtPrice: null,
+        isNew: true,
+        isBestSeller: true,
+        popularity: 94,
+        salesCount: 119,
+        active: true,
+        fabric: 'Cotton',
+        fit: 'Regular Fit',
+        colorNameAr: 'بيج',
+        colorNameEn: 'Beige',
+        colorHex: '#D6C7B2',
+        shirtStroke: '#111111',
+        description: 'Regular-fit shirt, linen-style fabric description, collar, long sleeves with button cuffs, and front button closure.',
+        descriptionAr: 'قميص كتان بيج بقصة Regular Fit وياقة وأكمام طويلة بأزرار وإغلاق أمامي بأزرار. الخامة المسجلة: Cotton.',
+        sizes: ['M', 'L', 'XL', '2XL'],
+        stockBySize: { M: 10, L: 13, XL: 8, '2XL': 2 },
+        branchStock: {
+          'br-nasr-city': { M: 3, L: 4, XL: 3, '2XL': 1 },
+          'br-maadi': { M: 3, L: 4, XL: 2, '2XL': 1 },
+          'br-mohandessin': { M: 2, L: 3, XL: 2, '2XL': 0 },
+          'br-mansoura': { M: 2, L: 2, XL: 1, '2XL': 0 }
+        },
+        measurements: {
+          M: { chest: '104 cm', shoulder: '44 cm', waist: '100 cm', hips: '104 cm', length: '72 cm', sleeve: '62 cm' },
+          L: { chest: '110 cm', shoulder: '46 cm', waist: '106 cm', hips: '110 cm', length: '74 cm', sleeve: '63 cm' },
+          XL: { chest: '116 cm', shoulder: '48 cm', waist: '112 cm', hips: '116 cm', length: '76 cm', sleeve: '64 cm' },
+          '2XL': { chest: '122 cm', shoulder: '50 cm', waist: '118 cm', hips: '122 cm', length: '78 cm', sleeve: '65 cm' }
+        }
+      },
+      {
+        id: 'prod-linen-olive',
+        sku: 'RDS-LN-OLV-05',
+        barcode: '6221000000059',
+        nameAr: 'قميص كتان زيتي',
+        nameEn: 'Olive Linen-Style Shirt',
+        category: 'shirts',
+        price: 325,
+        compareAtPrice: 365,
+        isNew: false,
+        isBestSeller: false,
+        popularity: 91,
+        salesCount: 104,
+        active: true,
+        fabric: 'Cotton',
+        fit: 'Regular Fit',
+        colorNameAr: 'زيتي',
+        colorNameEn: 'Olive',
+        colorHex: '#556B2F',
+        shirtStroke: '#111111',
+        description: 'Regular-fit shirt, linen-style fabric description, collar, long sleeves with button cuffs, and front button closure.',
+        descriptionAr: 'قميص كتان زيتي بقصة Regular Fit وياقة وأكمام طويلة بأزرار وإغلاق أمامي بأزرار. الخامة المسجلة: Cotton.',
+        sizes: ['M', 'L', 'XL', '2XL'],
+        stockBySize: { M: 9, L: 12, XL: 10, '2XL': 5 },
+        branchStock: {
+          'br-nasr-city': { M: 3, L: 4, XL: 3, '2XL': 2 },
+          'br-maadi': { M: 2, L: 3, XL: 3, '2XL': 1 },
+          'br-mohandessin': { M: 2, L: 3, XL: 2, '2XL': 1 },
+          'br-mansoura': { M: 2, L: 2, XL: 2, '2XL': 1 }
+        },
+        measurements: {
+          M: { chest: '104 cm', shoulder: '44 cm', waist: '100 cm', hips: '104 cm', length: '72 cm', sleeve: '62 cm' },
+          L: { chest: '110 cm', shoulder: '46 cm', waist: '106 cm', hips: '110 cm', length: '74 cm', sleeve: '63 cm' },
+          XL: { chest: '116 cm', shoulder: '48 cm', waist: '112 cm', hips: '116 cm', length: '76 cm', sleeve: '64 cm' },
+          '2XL': { chest: '122 cm', shoulder: '50 cm', waist: '118 cm', hips: '122 cm', length: '78 cm', sleeve: '65 cm' }
+        }
+      }
+    ];
+
+    // Historical publicly listed REDS branch areas (clearly marked as historical references requiring admin verification)
+    const INITIAL_BRANCHES = [
+      { id: 'br-nasr-city', nameAr: 'فرع مدينة نصر (مرجع تاريخي)', nameEn: 'Nasr City (Historical Ref)', govAr: 'القاهرة', govEn: 'Cairo', districtAr: 'مدينة نصر', districtEn: 'Nasr City', addressAr: 'مرجع منطقة مدينة نصر — يخضع للتحقق الإداري', lat: 30.0511, lng: 31.3656, hours: '10:00 AM - 11:00 PM', phone: '01000000001', verifiedActive: false },
+      { id: 'br-maadi', nameAr: 'فرع المعادي (مرجع تاريخي)', nameEn: 'Maadi (Historical Ref)', govAr: 'القاهرة', govEn: 'Cairo', districtAr: 'المعادي', districtEn: 'Maadi', addressAr: 'مرجع منطقة المعادي — يخضع للتحقق الإداري', lat: 29.9602, lng: 31.2569, hours: '10:00 AM - 11:00 PM', phone: '01000000002', verifiedActive: false },
+      { id: 'br-mohandessin', nameAr: 'فرع المهندسين / لبنان (مرجع تاريخي)', nameEn: 'Mohandessin / Lebanon Sq (Historical Ref)', govAr: 'الجيزة', govEn: 'Giza', districtAr: 'المهندسين', districtEn: 'Mohandessin', addressAr: 'مرجع منطقة المهندسين وميدان لبنان — يخضع للتحقق الإداري', lat: 30.0566, lng: 31.2016, hours: '11:00 AM - 11:30 PM', phone: '01000000003', verifiedActive: false },
+      { id: 'br-faisal', nameAr: 'فرع فيصل / العمرانية / الهرم (مرجع تاريخي)', nameEn: 'Faisal / Omraneya / Haram (Historical Ref)', govAr: 'الجيزة', govEn: 'Giza', districtAr: 'فيصل والهرم', districtEn: 'Faisal & Haram', addressAr: 'مرجع مناطق فيصل، العمرانية، والهرم — يخضع للتحقق الإداري', lat: 29.9964, lng: 31.1642, hours: '11:00 AM - 11:00 PM', phone: '01000000004', verifiedActive: false },
+      { id: 'br-mansoura', nameAr: 'فرع المنصورة (مرجع تاريخي)', nameEn: 'Mansoura (Historical Ref)', govAr: 'الدقهلية', govEn: 'Dakahlia', districtAr: 'المنصورة', districtEn: 'Mansoura', addressAr: 'مرجع مدينة المنصورة — يخضع للتحقق الإداري', lat: 31.0409, lng: 31.3785, hours: '10:30 AM - 11:00 PM', phone: '01000000005', verifiedActive: false },
+      { id: 'br-alex-miami', nameAr: 'فرع ميامي الإسكندرية (مرجع تاريخي)', nameEn: 'Miami Alexandria (Historical Ref)', govAr: 'الإسكندرية', govEn: 'Alexandria', districtAr: 'ميامي', districtEn: 'Miami', addressAr: 'مرجع منطقة ميامي بالإسكندرية — يخضع للتحقق الإداري', lat: 31.2683, lng: 30.0156, hours: '11:00 AM - 11:00 PM', phone: '01000000006', verifiedActive: false },
+      { id: 'br-dar-salam', nameAr: 'دار السلام والبساتين والمنيب (مرجع تاريخي)', nameEn: 'Dar El Salam / Basatin / Moneib (Ref)', govAr: 'القاهرة والجيزة', govEn: 'Cairo & Giza', districtAr: 'دار السلام / البساتين / المنيب', districtEn: 'Dar El Salam / Basatin / Moneib', addressAr: 'مرجع تاريخي عام — يخضع للتحقق الإداري', lat: 29.9850, lng: 31.2420, hours: '10:00 AM - 11:00 PM', phone: '01000000007', verifiedActive: false },
+      { id: 'br-shubra-ain-shams', nameAr: 'شبرا، شبرا الخيمة، عين شمس، الخصوص، حلوان، رمسيس (مرجع تاريخي)', nameEn: 'Shubra / Ain Shams / Helwan / Ramses (Ref)', govAr: 'القاهرة الكبرى', govEn: 'Greater Cairo', districtAr: 'شبرا وعين شمس وحلوان ورمسيس', districtEn: 'Shubra, Ain Shams, Helwan, Ramses', addressAr: 'مرجع تاريخي عام — يخضع للتحقق الإداري', lat: 30.0800, lng: 31.2450, hours: '10:00 AM - 11:00 PM', phone: '01000000008', verifiedActive: false },
+      { id: 'br-desouk-itay', nameAr: 'دسوق وإيتاي البارود (مرجع تاريخي)', nameEn: 'Desouk & Itay El Barud (Ref)', govAr: 'الدلتا', govEn: 'Delta', districtAr: 'دسوق وإيتاي البارود', districtEn: 'Desouk & Itay El Barud', addressAr: 'مرجع تاريخي عام — يخضع للتحقق الإداري', lat: 31.1300, lng: 30.6500, hours: '10:30 AM - 10:30 PM', phone: '01000000009', verifiedActive: false }
+    ];
+
+    const SIZE_CHARTS = {
+      shirts: {
+        title: 'Shirts Size Chart (قمصان الكتان — قياسات نموذجية بالسم)',
+        rows: [
+          { size: 'M', chest: '104', shoulder: '44', waist: '100', hips: '104', length: '72', sleeve: '62' },
+          { size: 'L', chest: '110', shoulder: '46', waist: '106', hips: '110', length: '74', sleeve: '63' },
+          { size: 'XL', chest: '116', shoulder: '48', waist: '112', hips: '116', length: '76', sleeve: '64' },
+          { size: '2XL', chest: '122', shoulder: '50', waist: '118', hips: '122', length: '78', sleeve: '65' }
+        ]
+      },
+      't-shirts': {
+        title: 'T-Shirts Size Chart (مخطط فئة التيشيرتات)',
+        rows: [
+          { size: 'M', chest: '106', shoulder: '45', waist: '102', hips: '104', length: '70', sleeve: '22' },
+          { size: 'L', chest: '112', shoulder: '47', waist: '108', hips: '110', length: '72', sleeve: '23' },
+          { size: 'XL', chest: '118', shoulder: '49', waist: '114', hips: '116', length: '74', sleeve: '24' },
+          { size: '2XL', chest: '124', shoulder: '51', waist: '120', hips: '122', length: '76', sleeve: '25' }
+        ]
+      },
+      pants: {
+        title: 'Pants Size Chart (مخطط فئة البناطيل)',
+        rows: [
+          { size: 'M (32)', chest: '-', shoulder: '-', waist: '80', hips: '102', length: '102', sleeve: '-' },
+          { size: 'L (34)', chest: '-', shoulder: '-', waist: '85', hips: '107', length: '104', sleeve: '-' },
+          { size: 'XL (36)', chest: '-', shoulder: '-', waist: '90', hips: '112', length: '105', sleeve: '-' },
+          { size: '2XL (38)', chest: '-', shoulder: '-', waist: '95', hips: '117', length: '106', sleeve: '-' }
+        ]
+      },
+      hoodies: {
+        title: 'Hoodies & Sweatshirts Size Chart',
+        rows: [
+          { size: 'M', chest: '112', shoulder: '48', waist: '106', hips: '110', length: '69', sleeve: '63' },
+          { size: 'L', chest: '118', shoulder: '50', waist: '112', hips: '116', length: '71', sleeve: '64' },
+          { size: 'XL', chest: '124', shoulder: '52', waist: '118', hips: '122', length: '73', sleeve: '65' },
+          { size: '2XL', chest: '130', shoulder: '54', waist: '124', hips: '128', length: '75', sleeve: '66' }
+        ]
+      },
+      jackets: {
+        title: 'Jackets Size Chart',
+        rows: [
+          { size: 'M', chest: '114', shoulder: '47', waist: '108', hips: '112', length: '70', sleeve: '64' },
+          { size: 'L', chest: '120', shoulder: '49', waist: '114', hips: '118', length: '72', sleeve: '65' },
+          { size: 'XL', chest: '126', shoulder: '51', waist: '120', hips: '124', length: '74', sleeve: '66' },
+          { size: '2XL', chest: '132', shoulder: '53', waist: '126', hips: '130', length: '76', sleeve: '67' }
+        ]
+      }
+    };
+
+    const DB_TABLES_23 = [
+      'users', 'roles', 'customers', 'products', 'categories', 'product_images',
+      'product_variants', 'sizes', 'colors', 'size_charts', 'inventory', 'branches',
+      'branch_inventory', 'stock_movements', 'orders', 'order_items', 'addresses',
+      'coupons', 'reviews', 'return_requests', 'shipping_zones', 'settings', 'notifications'
+    ];
+
+    const ORDER_STATUSES = [
+      'New', 'Pending Confirmation', 'Confirmed', 'Preparing',
+      'Shipped', 'Delivered', 'Cancelled', 'Returned'
+    ];
+
+    // Persistent Application State
+    const state = {
+      lang: 'ar',
+      currentView: 'storefront',
+      announcementIndex: 0,
+      heroSampleProductId: 'prod-linen-white',
+      products: JSON.parse(localStorage.getItem('reds_products') || 'null') || INITIAL_PRODUCTS,
+      categories: JSON.parse(localStorage.getItem('reds_categories') || 'null') || INITIAL_CATEGORIES,
+      branches: JSON.parse(localStorage.getItem('reds_branches') || 'null') || INITIAL_BRANCHES,
+      cart: JSON.parse(localStorage.getItem('reds_cart') || '[]'),
+      wishlist: JSON.parse(localStorage.getItem('reds_wishlist') || '[]'),
+      recentlyViewed: JSON.parse(localStorage.getItem('reds_recent') || '["prod-linen-white","prod-linen-blue","prod-linen-black","prod-linen-beige"]'),
+      orders: JSON.parse(localStorage.getItem('reds_orders') || '[]'),
+      stockMovements: JSON.parse(localStorage.getItem('reds_stock_movements') || '[]'),
+      appliedCoupon: null,
+      adminRole: 'super_admin',
+      selectedBranchId: 'br-nasr-city',
+      filters: {
+        search: '',
+        category: 'all',
+        size: 'all',
+        color: 'all',
+        fabric: 'all',
+        maxPrice: 500,
+        inStockOnly: false,
+        newOnly: false,
+        discountOnly: false,
+        sort: 'featured'
+      }
+    };
+
+    function saveState() {
+      localStorage.setItem('reds_products', JSON.stringify(state.products));
+      localStorage.setItem('reds_categories', JSON.stringify(state.categories));
+      localStorage.setItem('reds_branches', JSON.stringify(state.branches));
+      localStorage.setItem('reds_cart', JSON.stringify(state.cart));
+      localStorage.setItem('reds_wishlist', JSON.stringify(state.wishlist));
+      localStorage.setItem('reds_recent', JSON.stringify(state.recentlyViewed));
+      localStorage.setItem('reds_orders', JSON.stringify(state.orders));
+      localStorage.setItem('reds_stock_movements', JSON.stringify(state.stockMovements));
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-redsRed text-white' : 'bg-redsBlack text-white border border-white/15';
+      el.className = `${bg} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center justify-between gap-3 pointer-events-auto transition-all`;
+      el.innerHTML = `<span>${msg}</span><button type="button" onclick="this.parentElement.remove()" class="text-white/70 hover:text-white"><i class="fa-solid fa-xmark"></i></button>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    // =======================================================================
+    // LANGUAGE SWITCHER (ARABIC RTL / ENGLISH LTR)
+    // =======================================================================
+    function toggleLanguage() {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      const isAr = state.lang === 'ar';
+      document.body.dir = isAr ? 'rtl' : 'ltr';
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.getElementById('lang-toggle-label').textContent = isAr ? 'EN' : 'AR';
+      document.getElementById('header-slogan-main').textContent = isAr ? 'ستايلك يبدأ من REDS' : 'Fashion For Everyone';
+      document.getElementById('hero-headline').innerHTML = isAr
+        ? 'جدّد ستايلك مع <span class="text-redsRed">REDS</span>'
+        : 'Refresh Your Style With <span class="text-redsRed">REDS</span>';
+      document.getElementById('hero-description').textContent = isAr
+        ? 'اكتشف أحدث اختيارات الملابس الكاجوال والإطلالات اليومية.'
+        : 'Discover casual clothing selections and everyday urban essentials in Egypt.';
+      document.getElementById('hero-cta-shop').querySelector('span').textContent = isAr ? 'تسوق الآن' : 'Shop Now';
+      document.getElementById('hero-cta-collection').querySelector('span').textContent = isAr ? 'اكتشف الكولكشن' : 'Explore Collection';
+      document.getElementById('sec-categories-title').textContent = isAr ? 'تسوق حسب الفئة' : 'Shop By Category';
+      document.getElementById('sec-new-title').textContent = isAr ? 'وصل حديثاً' : 'New Arrivals';
+      document.getElementById('sec-bestsellers-title').textContent = isAr ? 'الأكثر مبيعاً' : 'Best Sellers';
+      document.getElementById('sec-offers-title').textContent = isAr ? 'العروض الخاصة' : 'Special Offers';
+
+      renderAnnouncement();
+      renderAll();
+      showToast(isAr ? 'تم التبديل إلى العربية (RTL)' : 'Switched to English (LTR)');
+    }
+
+    function renderAnnouncement() {
+      const list = ANNOUNCEMENTS[state.lang];
+      document.getElementById('announcement-text').textContent = list[state.announcementIndex % list.length];
+    }
+
+    // =======================================================================
+    // NAVIGATION & VIEW SWITCHING
+    // =======================================================================
+    function switchView(viewName) {
+      state.currentView = viewName;
+      document.querySelectorAll('.app-view').forEach(v => v.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.view-tab-btn').forEach(btn => {
+        const active = btn.dataset.viewTab === viewName;
+        btn.className = `view-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold whitespace-nowrap transition flex items-center gap-1 ${
+          active ? 'bg-redsBlack text-white' : 'text-redsGrayDark hover:bg-white'
+        }`;
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    function navigateCategory(catId, targetView = 'catalog') {
+      if (catId === 'new-arrivals') {
+        state.filters.category = 'all';
+        state.filters.newOnly = true;
+        state.filters.discountOnly = false;
+      } else if (catId === 'best-sellers') {
+        state.filters.category = 'all';
+        state.filters.sort = 'bestselling';
+        state.filters.newOnly = false;
+        state.filters.discountOnly = false;
+      } else if (catId === 'offers') {
+        state.filters.category = 'all';
+        state.filters.discountOnly = true;
+        state.filters.newOnly = false;
+      } else if (catId === 'collections') {
+        state.filters.category = 'shirts';
+        state.filters.newOnly = false;
+        state.filters.discountOnly = false;
+      } else {
+        state.filters.category = catId || 'all';
+        state.filters.newOnly = false;
+        state.filters.discountOnly = false;
+      }
+      syncFilterInputsFromState();
+      switchView(targetView);
+    }
+
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById('mobile-drawer');
+      if (typeof forceState === 'boolean') {
+        drawer.classList.toggle('hidden', !forceState);
+      } else {
+        drawer.classList.toggle('hidden');
+      }
+    }
+
+    // =======================================================================
+    // PRODUCT CARD RENDERING & SVG ILLUSTRATION
+    // =======================================================================
+    function getTotalStock(product) {
+      if (!product.stockBySize) return 0;
+      return Object.values(product.stockBySize).reduce((sum, q) => sum + Number(q || 0), 0);
+    }
+
+    function renderShirtSvg(colorHex, strokeHex = '#111111') {
+      return `
+        <svg viewBox="0 0 200 190" class="w-36 h-36 sm:w-40 sm:h-40 mx-auto product-card-img">
+          <path d="M64 28 L100 50 L136 28 L170 50 L188 102 L158 114 L145 78 L145 174 L55 174 L55 78 L42 114 L12 102 L30 50 Z" fill="${colorHex}" stroke="${strokeHex}" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M80 37 L100 60 L120 37" fill="none" stroke="${strokeHex}" stroke-width="3" stroke-linejoin="round"/>
+          <line x1="100" y1="60" x2="100" y2="174" stroke="${strokeHex}" stroke-width="2" stroke-dasharray="4 4"/>
+          <circle cx="100" cy="86" r="2.2" fill="${strokeHex}"/>
+          <circle cx="100" cy="112" r="2.2" fill="${strokeHex}"/>
+          <circle cx="100" cy="138" r="2.2" fill="${strokeHex}"/>
+        </svg>
+      `;
+    }
+
+    function renderProductCard(product) {
+      const isAr = state.lang === 'ar';
+      const title = isAr ? product.nameAr : product.nameEn;
+      const colorLabel = isAr ? product.colorNameAr : product.colorNameEn;
+      const totalStock = getTotalStock(product);
+      const isWishlisted = state.wishlist.includes(product.id);
+      const hasDiscount = product.compareAtPrice && product.compareAtPrice > product.price;
+
+      return `
+        <div class="product-card bg-white rounded-2xl border border-gray-200 hover:border-redsBlack overflow-hidden flex flex-col justify-between transition shadow-xs hover:shadow-md">
+          <div>
+            <div class="relative bg-redsGrayLight p-5 cursor-pointer" onclick="openProductModal('${product.id}')">
+              <div class="flex items-center justify-between text-[10px] font-extrabold mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-white text-redsBlack border border-gray-200">${product.fit || 'Regular Fit'}</span>
+                ${hasDiscount ? `<span class="px-2 py-0.5 rounded-md bg-redsRed text-white">SAVE ${product.compareAtPrice - product.price} EGP</span>` : `<span class="text-gray-500 font-mono">${product.sku}</span>`}
+              </div>
+              ${renderShirtSvg(product.colorHex, product.shirtStroke)}
+              <div class="mt-2 flex items-center justify-between text-[11px] font-bold text-gray-600">
+                <span class="flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded-full border border-gray-400 inline-block" style="background:${product.colorHex}"></span>
+                  <span>${colorLabel}</span>
+                </span>
+                <span>${totalStock > 0 ? (isAr ? `متوفر (${totalStock})` : `In Stock (${totalStock})`) : (isAr ? 'نفد المخزون' : 'Out of Stock')}</span>
+              </div>
+            </div>
+
+            <div class="p-4 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 onclick="openProductModal('${product.id}')" class="font-extrabold text-sm sm:text-base text-redsBlack hover:text-redsRed cursor-pointer leading-snug">
+                  ${title}
+                </h3>
+                <button type="button" onclick="toggleWishlist('${product.id}')" class="p-1.5 rounded-lg hover:bg-redsGrayLight text-sm ${isWishlisted ? 'text-redsRed' : 'text-gray-400'}" title="Wishlist">
+                  <i class="${isWishlisted ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                </button>
+              </div>
+
+              <p class="text-[11px] text-gray-500 line-clamp-2">${isAr ? (product.descriptionAr || product.description) : product.description}</p>
+
+              <div class="flex items-center gap-1.5 pt-1">
+                ${(product.sizes || ['M', 'L', 'XL', '2XL']).map(sz => `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-redsGrayLight text-redsGrayDark">${sz}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-base font-black text-redsBlack">${product.price} EGP</span>
+              ${hasDiscount ? `<span class="text-xs text-gray-400 line-through ms-1">${product.compareAtPrice}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openProductModal('${product.id}')" class="px-3 py-2 rounded-xl bg-redsGrayLight hover:bg-gray-200 text-redsBlack text-xs font-extrabold transition">
+                ${isAr ? 'التفاصيل' : 'Details'}
+              </button>
+              <button
+                type="button"
+                ${totalStock <= 0 ? 'disabled' : ''}
+                onclick="quickAddDefaultVariant('${product.id}')"
+                class="px-3 py-2 rounded-xl bg-redsBlack hover:bg-redsRed disabled:bg-gray-300 text-white text-xs font-extrabold transition"
+              >
+                ${isAr ? '+ أضف' : '+ Add'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =======================================================================
+    // STOREFRONT SECTIONS RENDERING (SECTIONS 4 - 14)
+    // =======================================================================
+    function renderHeroSwatches() {
+      const wrap = document.getElementById('hero-color-swatches');
+      const shirts = state.products.filter(p => p.category === 'shirts').slice(0, 5);
+      wrap.innerHTML = shirts.map(p => `
+        <button
+          type="button"
+          onclick="selectHeroShirt('${p.id}')"
+          title="${state.lang === 'ar' ? p.nameAr : p.nameEn}"
+          class="w-6 h-6 rounded-full border-2 ${state.heroSampleProductId === p.id ? 'border-redsRed scale-110' : 'border-gray-300'} transition"
+          style="background:${p.colorHex}"
+        ></button>
+      `).join('');
+    }
+
+    function selectHeroShirt(prodId) {
+      state.heroSampleProductId = prodId;
+      const prod = state.products.find(p => p.id === prodId);
+      if (!prod) return;
+      const svg = document.getElementById('hero-shirt-svg');
+      const path = svg.querySelector('path');
+      if (path) path.setAttribute('fill', prod.colorHex);
+      document.getElementById('hero-shirt-caption').textContent = state.lang === 'ar'
+        ? `${prod.nameAr} — ${prod.price} ج.م`
+        : `${prod.nameEn} — ${prod.price} EGP`;
+      renderHeroSwatches();
+    }
+
+    function renderStorefrontSections() {
+      const isAr = state.lang === 'ar';
+      renderHeroSwatches();
+
+      // Section 5: Only publish categories that have actual products
+      const publishedCats = state.categories.filter(cat => {
+        if (!cat.active) return false;
+        return state.products.some(p => p.active && p.category === cat.id);
+      });
+
+      document.getElementById('home-categories-grid').innerHTML = publishedCats.map(cat => {
+        const count = state.products.filter(p => p.active && p.category === cat.id).length;
+        return `
+          <div onclick="navigateCategory('${cat.id}', 'catalog')" class="group cursor-pointer rounded-2xl border border-gray-200 hover:border-redsBlack bg-white p-5 transition shadow-xs hover:shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs font-extrabold text-redsRed mb-2">
+                <span>${count} ${isAr ? 'منتجات متاحة' : 'Products'}</span>
+                <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180 group-hover:translate-x-[-3px] transition"></i>
+              </div>
+              <h3 class="text-lg font-black text-redsBlack">${isAr ? cat.nameAr : cat.nameEn}</h3>
+              <p class="text-xs text-gray-500 mt-1">${isAr ? cat.descAr : cat.descEn}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Section 6: New Arrivals
+      const newArrivals = state.products.filter(p => p.active && p.isNew);
+      document.getElementById('home-new-arrivals-grid').innerHTML = newArrivals.slice(0, 4).map(renderProductCard).join('');
+
+      // Section 7: Best Sellers
+      const bestSellers = [...state.products].filter(p => p.active).sort((a, b) => (b.salesCount || 0) - (a.salesCount || 0));
+      document.getElementById('home-bestsellers-grid').innerHTML = bestSellers.slice(0, 4).map(renderProductCard).join('');
+
+      // Section 10: Special Offers (genuine discounts)
+      const offers = state.products.filter(p => p.active && p.compareAtPrice && p.compareAtPrice > p.price);
+      document.getElementById('home-offers-grid').innerHTML = offers.map(p => `
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-5 flex items-center justify-between gap-4">
+          <div class="space-y-1">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-redsRed text-white">خصم ${p.compareAtPrice - p.price} EGP</span>
+            <h4 class="font-extrabold text-base text-white">${isAr ? p.nameAr : p.nameEn}</h4>
+            <p class="text-xs text-gray-300">
+              <span class="font-black text-white text-sm">${p.price} EGP</span>
+              <span class="line-through text-gray-400 ms-1">${p.compareAtPrice} EGP</span>
+            </p>
+          </div>
+          <button type="button" onclick="openProductModal('${p.id}')" class="px-4 py-2 rounded-xl bg-white text-redsBlack font-extrabold text-xs hover:bg-redsRed hover:text-white transition shrink-0">
+            ${isAr ? 'اختر المقاس' : 'Select Size'}
+          </button>
+        </div>
+      `).join('');
+
+      // Section 12: Store Locator Preview (First 3 branches clearly marked as historical references)
+      document.getElementById('home-stores-preview').innerHTML = state.branches.slice(0, 3).map(br => `
+        <div class="bg-white rounded-2xl border border-gray-200 p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${br.verifiedActive ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+              ${br.verifiedActive ? 'Verified Active' : 'مرجع تاريخي — بانتظار التحقق'}
+            </span>
+            <span class="text-xs font-bold text-gray-500">${isAr ? br.govAr : br.govEn}</span>
+          </div>
+          <h4 class="font-black text-sm text-redsBlack">${isAr ? br.nameAr : br.nameEn}</h4>
+          <p class="text-xs text-gray-600">${br.addressAr}</p>
+        </div>
+      `).join('');
+
+      // Section 13: Verified Customer Reviews (No fabricated reviews)
+      document.getElementById('verified-reviews-container').innerHTML = `
+        <div class="p-4 rounded-2xl bg-redsGrayLight border border-gray-200 text-xs text-gray-700 leading-relaxed">
+          <strong class="text-redsBlack block mb-1">معيار المراجعات الموثقة:</strong>
+          لا يتم عرض أي تقييمات أو تعليقات افتراضية غير حقيقية. تُنشر المراجعات فقط بعد إتمام الطلب والتحقق الإداري من سجل العميل في جدول <code class="font-mono">reviews</code>.
+        </div>
+        <div class="p-4 rounded-2xl bg-redsGrayLight border border-gray-200 text-xs text-gray-700 leading-relaxed">
+          <strong class="text-redsBlack block mb-1">البيانات المرجعية للقمصان الحالية:</strong>
+          قمصان الكتان المدرجة (أبيض، أزرق، أسود، بيج، زيتي) بسعر مرجعي 325 ج.م ومقاسات M، L، XL، 2XL مع خامة Cotton وقصة Regular Fit.
+        </div>
+      `;
+
+      // Section 14: Instagram Gallery (@reds_clothes_brand)
+      const igColors = ['#F7F7F5', '#2563EB', '#18181B', '#D6C7B2', '#556B2F', '#111111'];
+      document.getElementById('instagram-gallery-grid').innerHTML = igColors.map((hex, idx) => `
+        <a href="https://www.instagram.com/reds_clothes_brand/" target="_blank" rel="noopener noreferrer" class="group aspect-square rounded-2xl bg-redsGrayLight border border-gray-200 hover:border-redsRed p-4 flex flex-col justify-between transition overflow-hidden">
+          <div class="flex justify-end text-xs text-gray-400 group-hover:text-redsRed">
+            <i class="fa-brands fa-instagram"></i>
+          </div>
+          <div class="my-auto">
+            ${renderShirtSvg(hex, '#111111')}
+          </div>
+          <div class="text-[10px] font-bold text-gray-600 truncate">@reds_clothes_brand #0${idx + 1}</div>
+        </a>
+      `).join('');
+    }
+
+    // =======================================================================
+    // CATALOG FILTERING, SEARCH & SORTING (VIEW 2)
+    // =======================================================================
+    function populateFilterDropdowns() {
+      const catSelect = document.getElementById('filter-category');
+      const isAr = state.lang === 'ar';
+      catSelect.innerHTML = `<option value="all">${isAr ? 'جميع الفئات' : 'All Categories'}</option>` +
+        state.categories.map(c => `<option value="${c.id}">${isAr ? c.nameAr : c.nameEn}</option>`).join('');
+
+      const sizeWrap = document.getElementById('filter-size-pills');
+      const sizes = ['all', 'M', 'L', 'XL', '2XL'];
+      sizeWrap.innerHTML = sizes.map(sz => `
+        <button type="button" onclick="setSizeFilter('${sz}')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border ${
+          state.filters.size === sz ? 'bg-redsBlack text-white border-redsBlack' : 'bg-white text-redsBlack border-gray-200 hover:border-redsBlack'
+        }">${sz === 'all' ? (isAr ? 'الكل' : 'All') : sz}</button>
+      `).join('');
+
+      const colorSelect = document.getElementById('filter-color');
+      const colors = [...new Set(state.products.map(p => p.colorNameEn))];
+      colorSelect.innerHTML = `<option value="all">${isAr ? 'جميع الألوان' : 'All Colors'}</option>` +
+        colors.map(col => `<option value="${col}">${col}</option>`).join('');
+
+      const fabricSelect = document.getElementById('filter-fabric');
+      const fabrics = [...new Set(state.products.map(p => p.fabric).filter(Boolean))];
+      fabricSelect.innerHTML = `<option value="all">${isAr ? 'جميع الخامات' : 'All Fabrics'}</option>` +
+        fabrics.map(fb => `<option value="${fb}">${fb}</option>`).join('');
+    }
+
+    function setSizeFilter(sz) {
+      state.filters.size = sz;
+      renderCatalog();
+    }
+
+    function syncFilterInputsFromState() {
+      document.getElementById('filter-category').value = state.filters.category;
+      document.getElementById('filter-color').value = state.filters.color;
+      document.getElementById('filter-fabric').value = state.filters.fabric;
+      document.getElementById('filter-max-price').value = state.filters.maxPrice;
+      document.getElementById('filter-price-val').textContent = `${state.filters.maxPrice} EGP`;
+      document.getElementById('filter-in-stock').checked = state.filters.inStockOnly;
+      document.getElementById('filter-new-only').checked = state.filters.newOnly;
+      document.getElementById('filter-discount-only').checked = state.filters.discountOnly;
+      document.getElementById('sort-products').value = state.filters.sort;
+    }
+
+    function resetCatalogFilters() {
+      state.filters = {
+        search: '',
+        category: 'all',
+        size: 'all',
+        color: 'all',
+        fabric: 'all',
+        maxPrice: 500,
+        inStockOnly: false,
+        newOnly: false,
+        discountOnly: false,
+        sort: 'featured'
+      };
+      document.getElementById('global-search-input').value = '';
+      document.getElementById('catalog-search-input').value = '';
+      syncFilterInputsFromState();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      populateFilterDropdowns();
+      const f = state.filters;
+      const q = (f.search || '').trim().toLowerCase();
+
+      let list = state.products.filter(p => {
+        if (!p.active) return false;
+        if (f.category !== 'all' && p.category !== f.category) return false;
+        if (f.size !== 'all' && !(p.sizes || []).includes(f.size)) return false;
+        if (f.color !== 'all' && p.colorNameEn !== f.color) return false;
+        if (f.fabric !== 'all' && p.fabric !== f.fabric) return false;
+        if (Number(p.price) > Number(f.maxPrice)) return false;
+        if (f.inStockOnly && getTotalStock(p) <= 0) return false;
+        if (f.newOnly && !p.isNew) return false;
+        if (f.discountOnly && (!p.compareAtPrice || p.compareAtPrice <= p.price)) return false;
+        if (q) {
+          const hay = `${p.nameAr} ${p.nameEn} ${p.sku} ${p.colorNameAr} ${p.colorNameEn} ${p.fabric} ${p.category}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (f.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (f.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (f.sort === 'bestselling') list.sort((a, b) => (b.salesCount || 0) - (a.salesCount || 0));
+      else if (f.sort === 'popular') list.sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+      else if (f.sort === 'newest') list.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+
+      const grid = document.getElementById('catalog-products-grid');
+      const empty = document.getElementById('catalog-empty-state');
+      document.getElementById('catalog-count-label').textContent = state.lang === 'ar'
+        ? `عرض ${list.length} منتج`
+        : `Showing ${list.length} products`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = list.map(renderProductCard).join('');
+      }
+
+      // Recently Viewed Products
+      const recentProds = state.recentlyViewed
+        .map(id => state.products.find(p => p.id === id))
+        .filter(Boolean)
+        .slice(0, 4);
+      document.getElementById('recently-viewed-grid').innerHTML = recentProds.map(renderProductCard).join('');
+    }
+
+    // Live Search Suggestions
+    function handleLiveSearch(val, dropdownId) {
+      const box = document.getElementById(dropdownId);
+      const q = (val || '').trim().toLowerCase();
+      state.filters.search = val;
+      if (!q) {
+        box.classList.add('hidden');
+        if (state.currentView === 'catalog') renderCatalog();
+        return;
+      }
+      const matches = state.products.filter(p =>
+        `${p.nameAr} ${p.nameEn} ${p.sku} ${p.colorNameAr} ${p.colorNameEn}`.toLowerCase().includes(q)
+      ).slice(0, 5);
+
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="p-3 text-xs text-gray-500">لا توجد نتائج مطابقة لـ "${val}"</div>`;
+      } else {
+        box.innerHTML = matches.map(m => `
+          <div onclick="openProductModal('${m.id}'); document.getElementById('${dropdownId}').classList.add('hidden')" class="p-3 hover:bg-redsGrayLight cursor-pointer flex items-center justify-between gap-2 border-b border-gray-100 last:border-none">
+            <div>
+              <div class="text-xs font-extrabold text-redsBlack">${state.lang === 'ar' ? m.nameAr : m.nameEn}</div>
+              <div class="text-[10px] text-gray-500 font-mono">${m.sku} • ${m.colorNameAr}</div>
+            </div>
+            <span class="text-xs font-black text-redsRed">${m.price} EGP</span>
+          </div>
+        `).join('');
+      }
+      box.classList.remove('hidden');
+      if (state.currentView === 'catalog') renderCatalog();
+    }
+
+    // =======================================================================
+    // PRODUCT DETAIL MODAL (VARIANTS, STOCK CHECK, ZOOM, WHATSAPP INQUIRY)
+    // =======================================================================
+    let modalState = { productId: null, selectedSize: 'L', qty: 1, zoomed: false };
+
+    function openProductModal(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+
+      // Track recently viewed
+      state.recentlyViewed = [productId, ...state.recentlyViewed.filter(id => id !== productId)].slice(0, 8);
+      saveState();
+
+      modalState = {
+        productId,
+        selectedSize: (prod.sizes && prod.sizes.includes('L')) ? 'L' : (prod.sizes?.[0] || 'M'),
+        qty: 1,
+        zoomed: false
+      };
+
+      document.getElementById('pdm-sku').textContent = `SKU: ${prod.sku}`;
+      document.getElementById('product-detail-modal').classList.remove('hidden');
+      renderProductModalContent();
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-detail-modal').classList.add('hidden');
+    }
+
+    function renderProductModalContent() {
+      const prod = state.products.find(p => p.id === modalState.productId);
+      if (!prod) return;
+
+      const sizeStock = Number(prod.stockBySize?.[modalState.selectedSize] || 0);
+      const stockBadge = document.getElementById('pdm-stock-status');
+      if (sizeStock > 0) {
+        stockBadge.className = 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800';
+        stockBadge.textContent = `متوفر بمقاس ${modalState.selectedSize} (${sizeStock} قطعة)`;
+      } else {
+        stockBadge.className = 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-red-100 text-redsRed';
+        stockBadge.textContent = `غير متوفر حالياً بمقاس ${modalState.selectedSize}`;
+      }
+
+      // Color siblings in same category (e.g., all 5 linen shirts)
+      const colorSiblings = state.products.filter(p => p.category === prod.category);
+
+      // Build WhatsApp Product Inquiry URL
+      const waText = encodeURIComponent(
+        `مرحباً REDS، أود الاستفسار عن المنتج:\n` +
+        `المنتج: ${prod.nameAr} (${prod.nameEn})\n` +
+        `SKU: ${prod.sku}\n` +
+        `اللون: ${prod.colorNameAr} (${prod.colorNameEn})\n` +
+        `المقاس المختار: ${modalState.selectedSize}\n` +
+        `الرابط: https://redsclo.com/products/${prod.sku.toLowerCase()}`
+      );
+      const waUrl = `https://wa.me/${WHATSAPP_BUSINESS_NUMBER}?text=${waText}`;
+
+      const related = state.products.filter(p => p.id !== prod.id).slice(0, 3);
+
+      document.getElementById('pdm-body').innerHTML = `
+        <!-- Left Gallery & Zoom -->
+        <div class="md:col-span-6 space-y-3">
+          <div onclick="toggleModalZoom()" class="cursor-zoom-in rounded-2xl bg-redsGrayLight border border-gray-200 p-6 flex flex-col items-center justify-center min-h-[280px] overflow-hidden">
+            <div class="transition-transform duration-300 ${modalState.zoomed ? 'scale-125' : 'scale-100'}">
+              ${renderShirtSvg(prod.colorHex, prod.shirtStroke)}
+            </div>
+            <span class="text-[11px] text-gray-500 mt-3">اضغط على الصورة للتكبير / التصغير (Zoom)</span>
+          </div>
+
+          <!-- Video & Gallery Thumbnails Note -->
+          <div class="p-3 rounded-xl bg-redsGrayLight border border-gray-200 flex items-center justify-between text-xs">
+            <span class="font-bold text-redsBlack"><i class="fa-solid fa-play-circle text-redsRed me-1"></i>معاينة القصة والتفاصيل</span>
+            <span class="text-gray-500">Gallery • Fit: ${prod.fit}</span>
+          </div>
+        </div>
+
+        <!-- Right Product Details & Variant Selectors -->
+        <div class="md:col-span-6 space-y-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-redsBlack">${prod.nameAr}</h2>
+            <p class="text-xs font-bold text-gray-500">${prod.nameEn}</p>
+            <div class="flex items-center gap-3 mt-2">
+              <span class="text-2xl font-black text-redsRed">${prod.price} EGP</span>
+              ${prod.compareAtPrice ? `<span class="text-sm text-gray-400 line-through">${prod.compareAtPrice} EGP</span>` : ''}
+            </div>
+          </div>
+
+          <p class="text-xs text-redsGrayDark leading-relaxed bg-redsGrayLight p-3 rounded-xl">
+            ${prod.descriptionAr || prod.description}<br/>
+            <span class="font-mono text-[11px] text-gray-600 block mt-1">${prod.description}</span>
+          </p>
+
+          <div class="grid grid-cols-2 gap-2 text-xs bg-white border border-gray-200 p-3 rounded-xl">
+            <div><span class="text-gray-500">الخامة (Fabric):</span> <strong class="text-redsBlack">${prod.fabric}</strong></div>
+            <div><span class="text-gray-500">القصة (Fit):</span> <strong class="text-redsBlack">${prod.fit}</strong></div>
+          </div>
+
+          <!-- Color Swatches (Switches to color-specific product variant) -->
+          <div>
+            <div class="flex items-center justify-between text-xs font-extrabold mb-2">
+              <span>اللون: <span class="text-redsRed">${prod.colorNameAr}</span></span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${colorSiblings.map(sib => `
+                <button
+                  type="button"
+                  onclick="openProductModal('${sib.id}')"
+                  class="px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition ${
+                    sib.id === prod.id ? 'border-redsBlack bg-redsBlack text-white' : 'border-gray-200 bg-white hover:border-redsBlack'
+                  }"
+                >
+                  <span class="w-3.5 h-3.5 rounded-full border border-gray-300" style="background:${sib.colorHex}"></span>
+                  <span>${sib.colorNameAr}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Size Selector -->
+          <div>
+            <div class="flex items-center justify-between text-xs font-extrabold mb-2">
+              <span>المقاس:</span>
+              <button type="button" onclick="openSizeGuideModal(prod.category)" class="text-redsRed underline">دليل المقاسات</button>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              ${(prod.sizes || ['M', 'L', 'XL', '2XL']).map(sz => {
+                const count = Number(prod.stockBySize?.[sz] || 0);
+                const selected = modalState.selectedSize === sz;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectModalSize('${sz}')"
+                    class="py-2 px-3 rounded-xl border text-xs font-extrabold transition flex flex-col items-center ${
+                      selected ? 'bg-redsBlack text-white border-redsBlack' : 'bg-white text-redsBlack border-gray-200 hover:border-redsBlack'
+                    }"
+                  >
+                    <span>${sz}</span>
+                    <span class="text-[10px] ${selected ? 'text-gray-300' : (count > 0 ? 'text-emerald-700' : 'text-redsRed')}">
+                      ${count > 0 ? `${count} متاح` : 'نفد'}
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Quantity + Add to Cart + Buy Now + WhatsApp -->
+          <div class="flex items-center gap-3 pt-1">
+            <div class="flex items-center border border-gray-300 rounded-xl bg-white">
+              <button type="button" onclick="changeModalQty(-1)" class="px-3 py-2 font-bold">-</button>
+              <span class="px-3 text-xs font-black">${modalState.qty}</span>
+              <button type="button" onclick="changeModalQty(1)" class="px-3 py-2 font-bold">+</button>
+            </div>
+            <button
+              type="button"
+              ${sizeStock <= 0 ? 'disabled' : ''}
+              onclick="addModalToCart(false)"
+              class="flex-1 py-3 px-4 rounded-xl bg-redsBlack hover:bg-redsRed disabled:bg-gray-300 text-white font-extrabold text-xs sm:text-sm transition"
+            >
+              أضف إلى السلة
+            </button>
+            <button
+              type="button"
+              ${sizeStock <= 0 ? 'disabled' : ''}
+              onclick="addModalToCart(true)"
+              class="py-3 px-4 rounded-xl bg-redsRed hover:bg-redsRedHover disabled:bg-gray-300 text-white font-extrabold text-xs sm:text-sm transition"
+            >
+              اشترِ الآن
+            </button>
+          </div>
+
+          <a
+            href="${waUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center gap-2 transition"
+          >
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>استفسار واتساب عن هذا المنتج (SKU + المقاس + اللون)</span>
+          </a>
+
+          <!-- Related Products -->
+          <div class="pt-3 border-t border-gray-100">
+            <h4 class="text-xs font-extrabold text-gray-500 mb-2">منتجات ذات صلة</h4>
+            <div class="grid grid-cols-3 gap-2">
+              ${related.map(r => `
+                <div onclick="openProductModal('${r.id}')" class="p-2 rounded-xl border border-gray-200 hover:border-redsBlack cursor-pointer text-center">
+                  <div class="text-[11px] font-bold truncate">${r.nameAr}</div>
+                  <div class="text-[11px] font-black text-redsRed">${r.price} EGP</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleModalZoom() {
+      modalState.zoomed = !modalState.zoomed;
+      renderProductModalContent();
+    }
+
+    function selectModalSize(sz) {
+      modalState.selectedSize = sz;
+      modalState.qty = 1;
+      renderProductModalContent();
+    }
+
+    function changeModalQty(delta) {
+      const prod = state.products.find(p => p.id === modalState.productId);
+      const maxStock = Number(prod?.stockBySize?.[modalState.selectedSize] || 1);
+      modalState.qty = Math.max(1, Math.min(Math.max(1, maxStock), modalState.qty + delta));
+      renderProductModalContent();
+    }
+
+    function addModalToCart(goToCheckout) {
+      const prod = state.products.find(p => p.id === modalState.productId);
+      if (!prod) return;
+      const available = Number(prod.stockBySize?.[modalState.selectedSize] || 0);
+      if (available < modalState.qty) {
+        showToast('الكمية المطلوبة غير متوفرة في المخزون لهذا المقاس.', 'error');
+        return;
+      }
+      addToCart(prod.id, modalState.selectedSize, modalState.qty);
+      closeProductModal();
+      if (goToCheckout) {
+        switchView('checkout');
+      } else {
+        openCartDrawer();
+      }
+    }
+
+    function quickAddDefaultVariant(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      const availSize = (prod.sizes || ['M', 'L', 'XL', '2XL']).find(sz => Number(prod.stockBySize?.[sz] || 0) > 0);
+      if (!availSize) {
+        showToast('هذا المنتج غير متوفر حالياً.', 'error');
+        return;
+      }
+      addToCart(prod.id, availSize, 1);
+      openCartDrawer();
+    }
+
+    // =======================================================================
+    // SHOPPING CART, COUPONS, CHECKOUT & ORDER TRACKING (VIEW 3)
+    // =======================================================================
+    function addToCart(productId, size, qty) {
+      const existing = state.cart.find(item => item.productId === productId && item.size === size);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({ productId, size, qty });
+      }
+      saveState();
+      updateCartBadges();
+      renderCartViews();
+      showToast('تمت إضافة المنتج إلى السلة');
+    }
+
+    function updateCartItemQty(index, delta) {
+      const item = state.cart[index];
+      if (!item) return;
+      const prod = state.products.find(p => p.id === item.productId);
+      const maxStock = Number(prod?.stockBySize?.[item.size] || 99);
+      const nextQty = item.qty + delta;
+      if (nextQty <= 0) {
+        state.cart.splice(index, 1);
+      } else if (nextQty > maxStock) {
+        showToast(`الحد الأقصى المتاح لهذا المقاس هو ${maxStock}`, 'error');
+        return;
+      } else {
+        item.qty = nextQty;
+      }
+      saveState();
+      updateCartBadges();
+      renderCartViews();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      saveState();
+      updateCartBadges();
+      renderCartViews();
+    }
+
+    function clearCart() {
+      state.cart = [];
+      state.appliedCoupon = null;
+      saveState();
+      updateCartBadges();
+      renderCartViews();
+    }
+
+    function updateCartBadges() {
+      const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('checkout-page-cart-count').textContent = totalItems;
+      document.getElementById('wishlist-badge').textContent = state.wishlist.length;
+    }
+
+    function getCartTotals() {
+      let subtotal = 0;
+      state.cart.forEach(item => {
+        const prod = state.products.find(p => p.id === item.productId);
+        if (prod) subtotal += Number(prod.price) * Number(item.qty);
+      });
+
+      let discount = 0;
+      if (state.appliedCoupon === 'REDS10') {
+        discount = Math.round(subtotal * 0.10);
+      } else if (state.appliedCoupon === 'LINEN50' && subtotal > 0) {
+        discount = Math.min(50, subtotal);
+      }
+
+      const govSelect = document.getElementById('chk-governorate');
+      const shipping = subtotal > 0 && govSelect
+        ? Number(govSelect.options[govSelect.selectedIndex]?.dataset?.rate || 50)
+        : 0;
+
+      const total = Math.max(0, subtotal - discount + shipping);
+      return { subtotal, discount, shipping, total };
+    }
+
+    function applyCoupon() {
+      const code = (document.getElementById('coupon-code-input').value || '').trim().toUpperCase();
+      const fb = document.getElementById('coupon-feedback');
+      if (code === 'REDS10' || code === 'LINEN50') {
+        state.appliedCoupon = code;
+        fb.textContent = `تم تطبيق الكود ${code} بنجاح!`;
+        fb.className = 'text-xs font-bold text-emerald-700 block';
+        showToast(`تم تطبيق كود الخصم ${code}`);
+      } else {
+        state.appliedCoupon = null;
+        fb.textContent = 'كود غير صالح. جرّب REDS10 أو LINEN50.';
+        fb.className = 'text-xs font-bold text-redsRed block';
+      }
+      renderCartViews();
+    }
+
+    function updateShippingRate() {
+      renderCartViews();
+    }
+
+    function renderCartViews() {
+      const drawerBox = document.getElementById('drawer-cart-items');
+      const pageBox = document.getElementById('checkout-cart-items');
+
+      if (state.cart.length === 0) {
+        const emptyHtml = `<div class="text-center py-8 text-xs text-gray-500">السلة فارغة حالياً. أضف قمصان الكتان أو أي منتج من الكتالوج.</div>`;
+        drawerBox.innerHTML = emptyHtml;
+        pageBox.innerHTML = emptyHtml;
+      } else {
+        const rowsHtml = state.cart.map((item, idx) => {
+          const prod = state.products.find(p => p.id === item.productId);
+          if (!prod) return '';
+          return `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-gray-200 bg-white">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-4 h-4 rounded-full border border-gray-400 shrink-0" style="background:${prod.colorHex}"></span>
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-redsBlack truncate">${prod.nameAr}</div>
+                  <div class="text-[11px] text-gray-500">المقاس: <strong>${item.size}</strong> • اللون: ${prod.colorNameAr} • ${prod.price} EGP</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="updateCartItemQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-redsGrayLight font-bold text-xs">-</button>
+                <span class="text-xs font-black w-5 text-center">${item.qty}</span>
+                <button type="button" onclick="updateCartItemQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-redsGrayLight font-bold text-xs">+</button>
+                <button type="button" onclick="removeCartItem(${idx})" class="p-1.5 text-gray-400 hover:text-redsRed text-xs"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        drawerBox.innerHTML = rowsHtml;
+        pageBox.innerHTML = rowsHtml;
+      }
+
+      const totals = getCartTotals();
+      document.getElementById('drawer-cart-subtotal').textContent = `${totals.subtotal} EGP`;
+      document.getElementById('summary-subtotal').textContent = `${totals.subtotal} EGP`;
+      document.getElementById('summary-discount').textContent = `-${totals.discount} EGP`;
+      document.getElementById('summary-shipping').textContent = `${totals.shipping} EGP`;
+      document.getElementById('summary-total').textContent = `${totals.total} EGP`;
+
+      renderOrdersList();
+    }
+
+    function openCartDrawer() {
+      renderCartViews();
+      document.getElementById('cart-drawer').classList.remove('hidden');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cart-drawer').classList.add('hidden');
+    }
+
+    // Checkout submission + stock validation & deduction
+    document.getElementById('egypt-checkout-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      createOrderFromForm(false);
+    });
+
+    function submitOrderAndWhatsApp() {
+      const form = document.getElementById('egypt-checkout-form');
+      if (!form.reportValidity()) return;
+      createOrderFromForm(true);
+    }
+
+    function createOrderFromForm(openWhatsApp) {
+      if (state.cart.length === 0) {
+        showToast('السلة فارغة! أضف منتجاً واحداً على الأقل قبل إتمام الطلب.', 'error');
+        return;
+      }
+
+      // Validate stock for all items before creating order
+      for (const item of state.cart) {
+        const prod = state.products.find(p => p.id === item.productId);
+        const avail = Number(prod?.stockBySize?.[item.size] || 0);
+        if (!prod || avail < item.qty) {
+          showToast(`المخزون غير كافٍ للمنتج ${prod?.nameAr || ''} مقاس ${item.size}`, 'error');
+          return;
+        }
+      }
+
+      // Deduct stock
+      const orderItems = state.cart.map(item => {
+        const prod = state.products.find(p => p.id === item.productId);
+        prod.stockBySize[item.size] = Number(prod.stockBySize[item.size]) - item.qty;
+        prod.salesCount = (prod.salesCount || 0) + item.qty;
+        return {
+          productId: prod.id,
+          nameAr: prod.nameAr,
+          nameEn: prod.nameEn,
+          sku: prod.sku,
+          color: prod.colorNameAr,
+          size: item.size,
+          qty: item.qty,
+          price: prod.price
+        };
+      });
+
+      const totals = getCartTotals();
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'COD';
+      const orderNumber = `RDS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      const customer = {
+        fullName: document.getElementById('chk-fullname').value.trim(),
+        mobile: document.getElementById('chk-mobile').value.trim(),
+        whatsapp: document.getElementById('chk-whatsapp').value.trim() || document.getElementById('chk-mobile').value.trim(),
+        governorate: document.getElementById('chk-governorate').value,
+        city: document.getElementById('chk-city').value.trim(),
+        area: document.getElementById('chk-area').value.trim(),
+        address: document.getElementById('chk-address').value.trim(),
+        building: document.getElementById('chk-building').value.trim(),
+        apartment: document.getElementById('chk-apartment').value.trim(),
+        notes: document.getElementById('chk-notes').value.trim()
+      };
+
+      const order = {
+        orderNumber,
+        createdAt: new Date().toLocaleString('ar-EG'),
+        status: 'New',
+        paymentMethod,
+        customer,
+        items: orderItems,
+        totals
+      };
+
+      state.orders.unshift(order);
+      state.cart = [];
+      state.appliedCoupon = null;
+      saveState();
+      updateCartBadges();
+      renderCartViews();
+      renderCatalog();
+      renderAdminDashboard();
+
+      // Show Confirmation Card
+      const confCard = document.getElementById('order-confirmation-card');
+      confCard.classList.remove('hidden');
+      document.getElementById('order-confirmation-details').innerHTML = `
+        <p><strong>رقم الطلب:</strong> <span class="font-mono font-black">${order.orderNumber}</span></p>
+        <p><strong>العميل:</strong> ${customer.fullName} (${customer.mobile})</p>
+        <p><strong>العنوان:</strong> ${customer.governorate} — ${customer.city} — ${customer.area} — ${customer.address} مبنى ${customer.building}</p>
+        <p><strong>طريقة الدفع:</strong> ${paymentMethod} | <strong>الإجمالي:</strong> ${totals.total} EGP</p>
+      `;
+      document.getElementById('conf-track-btn').onclick = () => {
+        document.getElementById('track-order-number').value = order.orderNumber;
+        document.getElementById('track-phone-number').value = customer.mobile;
+        runOrderTracking(order.orderNumber, customer.mobile);
+        document.getElementById('order-tracking-section').scrollIntoView({ behavior: 'smooth' });
+      };
+      document.getElementById('conf-invoice-btn').onclick = () => {
+        switchView('admin');
+        switchAdminTab('orders');
+        printOrderInvoice(order.orderNumber);
+      };
+
+      showToast(`تم إنشاء الطلب ${order.orderNumber} بنجاح`);
+
+      if (openWhatsApp) {
+        const itemsSummary = orderItems.map(i => `- ${i.nameAr} (${i.sku}) | مقاس ${i.size} × ${i.qty} = ${i.price * i.qty} EGP`).join('\n');
+        const msg = encodeURIComponent(
+          `طلب جديد من REDS (${order.orderNumber})\n` +
+          `العميل: ${customer.fullName}\n` +
+          `الموبايل: ${customer.mobile}\n` +
+          `العنوان: ${customer.governorate} - ${customer.city} - ${customer.area} - ${customer.address} (${customer.building})\n` +
+          `المنتجات:\n${itemsSummary}\n` +
+          `الإجمالي النهائي: ${totals.total} EGP (${paymentMethod})`
+        );
+        window.open(`https://wa.me/${WHATSAPP_BUSINESS_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    // Order Tracking by Order Number + Phone Number
+    document.getElementById('track-order-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const ordNum = document.getElementById('track-order-number').value.trim();
+      const phone = document.getElementById('track-phone-number').value.trim();
+      runOrderTracking(ordNum, phone);
+    });
+
+    function runOrderTracking(ordNum, phone) {
+      const box = document.getElementById('order-tracking-result');
+      box.classList.remove('hidden');
+      const found = state.orders.find(o =>
+        o.orderNumber.toLowerCase() === ordNum.toLowerCase() &&
+        (o.customer.mobile === phone || o.customer.whatsapp === phone)
+      );
+
+      if (!found) {
+        box.innerHTML = `<div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-xs font-bold text-redsRed">لم يتم العثور على طلب مطابق لرقم الطلب ورقم الهاتف المدخلين. يمكنك إنشاء طلب تجريبي من نموذج الدفع أعلاه.</div>`;
+        return;
+      }
+
+      const activeIdx = ORDER_STATUSES.indexOf(found.status);
+      box.innerHTML = `
+        <div class="p-5 rounded-2xl bg-redsGrayLight border border-gray-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs text-gray-500">رقم الطلب:</span>
+              <strong class="font-mono text-base font-black text-redsBlack ms-1">${found.orderNumber}</strong>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-redsRed text-white text-xs font-extrabold">${found.status}</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-1.5 text-[11px] font-bold">
+            ${ORDER_STATUSES.map((st, idx) => `
+              <div class="p-2 rounded-xl text-center border ${idx <= activeIdx ? 'bg-redsBlack text-white border-redsBlack' : 'bg-white text-gray-400 border-gray-200'}">
+                ${st}
+              </div>
+            `).join('')}
+          </div>
+          <div class="text-xs text-gray-700">
+            <strong>العميل:</strong> ${found.customer.fullName} | <strong>الإجمالي:</strong> ${found.totals.total} EGP | <strong>الدفع:</strong> ${found.paymentMethod}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOrdersList() {
+      const box = document.getElementById('session-orders-list');
+      const accBox = document.getElementById('account-orders-summary');
+      if (state.orders.length === 0) {
+        box.innerHTML = `<div class="text-xs text-gray-400">لا توجد طلبات مسجلة بعد. جرّب إتمام طلب لاختبار التتبع.</div>`;
+        accBox.innerHTML = `<div class="p-6 rounded-2xl border border-gray-200 text-xs text-gray-500">لا توجد طلبات سابقة في هذا المتصفح.</div>`;
+        return;
+      }
+
+      box.innerHTML = state.orders.map(o => `
+        <div onclick="document.getElementById('track-order-number').value='${o.orderNumber}'; document.getElementById('track-phone-number').value='${o.customer.mobile}'; runOrderTracking('${o.orderNumber}','${o.customer.mobile}')" class="p-3.5 rounded-2xl border border-gray-200 hover:border-redsBlack cursor-pointer bg-redsGrayLight/50 space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-mono font-black text-redsBlack">${o.orderNumber}</span>
+            <span class="px-2 py-0.5 rounded bg-redsBlack text-white text-[10px] font-bold">${o.status}</span>
+          </div>
+          <div class="text-xs font-bold text-gray-700">${o.customer.fullName} • ${o.customer.mobile}</div>
+          <div class="text-[11px] text-redsRed font-extrabold">${o.totals.total} EGP</div>
+        </div>
+      `).join('');
+
+      accBox.innerHTML = state.orders.map(o => `
+        <div class="p-4 rounded-2xl border border-gray-200 bg-white flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="font-mono font-black text-sm">${o.orderNumber} — <span class="text-redsRed">${o.status}</span></div>
+            <div class="text-xs text-gray-500">${o.createdAt} • ${o.items.map(i => `${i.nameAr} (${i.size}×${i.qty})`).join('، ')}</div>
+          </div>
+          <div class="font-black text-sm">${o.totals.total} EGP</div>
+        </div>
+      `).join('');
+    }
+
+    // =======================================================================
+    // STORE LOCATOR & BRANCH INVENTORY (VIEW 4)
+    // =======================================================================
+    function renderBranchesView() {
+      const isAr = state.lang === 'ar';
+      const govSel = document.getElementById('branch-gov-filter');
+      const currentGov = govSel.value;
+      const govs = [...new Set(state.branches.map(b => isAr ? b.govAr : b.govEn))];
+      govSel.innerHTML = `<option value="all">${isAr ? 'جميع المحافظات' : 'All Governorates'}</option>` +
+        govs.map(g => `<option value="${g}" ${currentGov === g ? 'selected' : ''}>${g}</option>`).join('');
+
+      const q = (document.getElementById('branch-search-input').value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('branch-status-filter').value;
+
+      const filtered = state.branches.filter(b => {
+        const govLabel = isAr ? b.govAr : b.govEn;
+        if (currentGov !== 'all' && govLabel !== currentGov) return false;
+        if (statusFilter === 'verified_active' && !b.verifiedActive) return false;
+        if (statusFilter === 'historical_unverified' && b.verifiedActive) return false;
+        if (q) {
+          const hay = `${b.nameAr} ${b.nameEn} ${b.govAr} ${b.govEn} ${b.districtAr} ${b.districtEn} ${b.addressAr}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('branches-directory-grid').innerHTML = filtered.map(br => `
+        <div onclick="selectBranchMap('${br.id}')" class="cursor-pointer rounded-2xl border p-4 transition ${
+          state.selectedBranchId === br.id ? 'border-redsBlack bg-redsGrayLight' : 'border-gray-200 bg-white hover:border-redsBlack'
+        }">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${
+              br.verifiedActive ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+            }">
+              ${br.verifiedActive ? 'Verified Active' : 'مرجع تاريخي — بانتظار التحقق'}
+            </span>
+            <span class="text-[11px] font-bold text-gray-500">${isAr ? br.govAr : br.govEn}</span>
+          </div>
+          <h3 class="font-black text-sm text-redsBlack">${isAr ? br.nameAr : br.nameEn}</h3>
+          <p class="text-xs text-gray-600 mt-1">${br.addressAr}</p>
+          <p class="text-[11px] text-gray-500 mt-2"><i class="fa-regular fa-clock me-1"></i>${br.hours}</p>
+        </div>
+      `).join('');
+
+      selectBranchMap(state.selectedBranchId || filtered[0]?.id);
+      populateBranchStockSelectors();
+      renderBranchStockResult();
+    }
+
+    function selectBranchMap(branchId) {
+      const br = state.branches.find(b => b.id === branchId) || state.branches[0];
+      if (!br) return;
+      state.selectedBranchId = br.id;
+      const isAr = state.lang === 'ar';
+      document.getElementById('map-panel-title').textContent = isAr ? br.nameAr : br.nameEn;
+      document.getElementById('map-panel-address').textContent = `${br.addressAr} — الحالة: ${br.verifiedActive ? 'تم التحقق الإداري (نشط)' : 'مرجع تاريخي غير مؤكد النشاط بعد'}`;
+      document.getElementById('map-panel-coords').textContent = `Lat: ${br.lat} | Lng: ${br.lng} | Phone: ${br.phone}`;
+      document.getElementById('map-panel-gmaps-link').href = `https://www.google.com/maps/search/?api=1&query=${br.lat},${br.lng}`;
+      document.getElementById('map-panel-whatsapp-btn').onclick = () => {
+        const msg = encodeURIComponent(`مرحباً REDS، أستفسر بخصوص فرع: ${br.nameAr}`);
+        window.open(`https://wa.me/${WHATSAPP_BUSINESS_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
+      };
+    }
+
+    function populateBranchStockSelectors() {
+      const prodSel = document.getElementById('inv-check-product');
+      const prevProd = prodSel.value;
+      prodSel.innerHTML = state.products.map(p => `<option value="${p.id}">${p.nameAr} (${p.sku})</option>`).join('');
+      if (prevProd && state.products.some(p => p.id === prevProd)) prodSel.value = prevProd;
+
+      const colSel = document.getElementById('inv-check-color');
+      const colors = [...new Set(state.products.map(p => p.colorNameAr))];
+      colSel.innerHTML = colors.map(c => `<option value="${c}">${c}</option>`).join('');
+
+      const brSel = document.getElementById('inv-check-branch');
+      const prevBr = brSel.value;
+      brSel.innerHTML = state.branches.map(b => `<option value="${b.id}">${b.nameAr}</option>`).join('');
+      if (prevBr && state.branches.some(b => b.id === prevBr)) brSel.value = prevBr;
+    }
+
+    function renderBranchStockResult() {
+      const prodId = document.getElementById('inv-check-product').value;
+      const colorAr = document.getElementById('inv-check-color').value;
+      const size = document.getElementById('inv-check-size').value;
+      const branchId = document.getElementById('inv-check-branch').value;
+
+      const prod = state.products.find(p => p.id === prodId);
+      const br = state.branches.find(b => b.id === branchId);
+      const box = document.getElementById('branch-stock-result-box');
+
+      if (!prod || !br) return;
+      const colorMatches = prod.colorNameAr === colorAr;
+      const qty = Number(prod.branchStock?.[branchId]?.[size] || 0);
+
+      if (!colorMatches) {
+        box.innerHTML = `المنتج المختار هو <strong>${prod.nameAr}</strong> (اللون: ${prod.colorNameAr}). اختر اللون <strong>${prod.colorNameAr}</strong> أو اختر منتجاً آخر من نفس الفئة لفحص مخزون اللون المطلوب.`;
+        return;
+      }
+
+      box.innerHTML = qty > 0
+        ? `<span class="text-emerald-800">مخزون مؤكد في ${br.nameAr}: <strong>${qty} قطعة</strong> متوفرة من <strong>${prod.nameAr}</strong> بمقاس <strong>${size}</strong>.</span>`
+        : `<span class="text-redsRed">غير متوفر حالياً (0 قطعة مؤكدة) في ${br.nameAr} للمقاس <strong>${size}</strong>.</span>`;
+    }
+
+    // =======================================================================
+    // ADMIN DASHBOARD, RBAC, STOCK MOVEMENTS, INVOICES & SCHEMA (VIEW 5)
+    // =======================================================================
+    const ROLE_PERMISSIONS = {
+      super_admin: 'Super Admin: صلاحيات كاملة لإدارة المنتجات، الفئات، الطلبات، الفواتير، الفروع، المخزون، والمعمارية.',
+      store_manager: 'Store Manager: إدارة المنتجات، الأسعار، العروض، والطلبات.',
+      branch_manager: 'Branch Manager: إدارة مخزون الفرع، نقل المخزون، وتسجيل التالف.',
+      customer_service: 'Customer Service: الاطلاع على طلبات العملاء، تتبع الشحنات، والرد على الاستفسارات.'
+    };
+
+    function changeAdminRole(role) {
+      state.adminRole = role;
+      document.getElementById('active-role-badge').textContent = role.replace('_', ' ').toUpperCase();
+      document.getElementById('role-permission-banner').textContent = ROLE_PERMISSIONS[role];
+      showToast(`تم تبديل الدور إلى: ${role}`);
+    }
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+    }
+
+    function renderAdminDashboard() {
+      const totalSales = state.orders.reduce((sum, o) => sum + Number(o.totals?.total || 0), 0);
+      const pendingOrders = state.orders.filter(o => ['New', 'Pending Confirmation', 'Confirmed', 'Preparing'].includes(o.status)).length;
+      const lowStockCount = state.products.filter(p => getTotalStock(p) < 25).length;
+
+      document.getElementById('kpi-total-sales').textContent = `${totalSales} EGP`;
+      document.getElementById('kpi-total-orders').textContent = state.orders.length;
+      document.getElementById('kpi-pending-orders').textContent = pendingOrders;
+      document.getElementById('kpi-low-stock').textContent = lowStockCount;
+
+      // Products table
+      document.getElementById('admin-products-tbody').innerHTML = state.products.map(p => `
+        <tr>
+          <td class="py-2.5">
+            <div class="font-extrabold text-redsBlack">${p.nameAr}</div>
+            <div class="text-[10px] font-mono text-gray-500">${p.sku} • ${p.colorNameAr}</div>
+          </td>
+          <td class="py-2.5 font-bold">${p.category}</td>
+          <td class="py-2.5 font-black">${p.price} EGP</td>
+          <td class="py-2.5 font-extrabold">${getTotalStock(p)}</td>
+          <td class="py-2.5 text-end space-x-1 rtl:space-x-reverse">
+            <button type="button" onclick="editProductInAdmin('${p.id}')" class="px-2.5 py-1 rounded bg-redsGrayLight hover:bg-redsBlack hover:text-white font-bold">تعديل</button>
+            <button type="button" onclick="deleteProductInAdmin('${p.id}')" class="px-2.5 py-1 rounded bg-red-50 text-redsRed hover:bg-redsRed hover:text-white font-bold">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Inventory selectors & log
+      const movProdSel = document.getElementById('mov-product');
+      const movFromSel = document.getElementById('mov-from-branch');
+      const movToSel = document.getElementById('mov-to-branch');
+      movProdSel.innerHTML = state.products.map(p => `<option value="${p.id}">${p.nameAr}</option>`).join('');
+      movFromSel.innerHTML = state.branches.map(b => `<option value="${b.id}">${b.nameAr}</option>`).join('');
+      movToSel.innerHTML = state.branches.map(b => `<option value="${b.id}">${b.nameAr}</option>`).join('');
+
+      document.getElementById('stock-movements-log').innerHTML = state.stockMovements.length === 0
+        ? `<div class="text-gray-400">لا توجد حركات مخزون مسجلة بعد.</div>`
+        : state.stockMovements.map(m => `<div class="p-3 rounded-xl bg-redsGrayLight font-bold">${m}</div>`).join('');
+
+      // Orders in Admin
+      const ordSearch = (document.getElementById('admin-order-search')?.value || '').trim().toLowerCase();
+      const filteredOrders = state.orders.filter(o => !ordSearch ||
+        `${o.orderNumber} ${o.customer.fullName} ${o.customer.mobile}`.toLowerCase().includes(ordSearch)
+      );
+
+      document.getElementById('admin-orders-container').innerHTML = filteredOrders.length === 0
+        ? `<div class="text-xs text-gray-400">لا توجد طلبات لعرضها.</div>`
+        : filteredOrders.map(o => `
+          <div class="p-4 rounded-2xl border border-gray-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="font-mono font-black text-sm">${o.orderNumber} — ${o.customer.fullName} (${o.customer.mobile})</div>
+              <div class="text-xs text-gray-500">${o.customer.governorate} - ${o.customer.city} | الإجمالي: <strong>${o.totals.total} EGP</strong> (${o.paymentMethod})</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <select onchange="updateOrderStatus('${o.orderNumber}', this.value)" class="bg-redsGrayLight border border-gray-300 rounded-xl px-2.5 py-1.5 text-xs font-extrabold">
+                ${ORDER_STATUSES.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+              <button type="button" onclick="printOrderInvoice('${o.orderNumber}')" class="px-3 py-1.5 rounded-xl bg-redsBlack text-white text-xs font-extrabold">
+                <i class="fa-solid fa-print me-1"></i>فاتورة
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+      // Branches verification list in Admin
+      document.getElementById('admin-branches-list').innerHTML = state.branches.map(br => `
+        <div class="p-3.5 rounded-2xl border border-gray-200 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-black text-redsBlack">${br.nameAr}</div>
+            <div class="text-[11px] text-gray-500">${br.govAr} • ${br.verifiedActive ? 'Verified Active' : 'Historical Ref'}</div>
+          </div>
+          <button type="button" onclick="toggleBranchVerification('${br.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${
+            br.verifiedActive ? 'bg-emerald-600 text-white' : 'bg-redsGrayLight text-redsBlack hover:bg-redsBlack hover:text-white'
+          }">
+            ${br.verifiedActive ? 'معتمد' : 'تأكيد التحقق'}
+          </button>
+        </div>
+      `).join('');
+
+      // 23 DB Tables inspector
+      document.getElementById('db-tables-grid').innerHTML = DB_TABLES_23.map((t, i) => `
+        <div class="p-2 rounded-lg bg-redsGrayLight border border-gray-200 text-redsBlack truncate">
+          ${i + 1}. ${t}
+        </div>
+      `).join('');
+    }
+
+    function editProductInAdmin(prodId) {
+      const p = state.products.find(x => x.id === prodId);
+      if (!p) return;
+      document.getElementById('admin-prod-form-title').textContent = `تعديل المنتج: ${p.sku}`;
+      document.getElementById('adm-prod-id').value = p.id;
+      document.getElementById('adm-prod-name-ar').value = p.nameAr;
+      document.getElementById('adm-prod-name-en').value = p.nameEn;
+      document.getElementById('adm-prod-sku').value = p.sku;
+      document.getElementById('adm-prod-price').value = p.price;
+      document.getElementById('adm-prod-compare').value = p.compareAtPrice || '';
+      document.getElementById('adm-prod-category').value = p.category;
+      document.getElementById('adm-prod-fabric').value = p.fabric || 'Cotton';
+      document.getElementById('adm-prod-fit').value = p.fit || 'Regular Fit';
+      document.getElementById('adm-prod-desc').value = p.description || '';
+      document.getElementById('adm-prod-new').checked = !!p.isNew;
+      document.getElementById('adm-prod-bestseller').checked = !!p.isBestSeller;
+      document.getElementById('adm-prod-active').checked = !!p.active;
+    }
+
+    function resetAdminProductForm() {
+      document.getElementById('admin-prod-form-title').textContent = 'إضافة منتج جديد';
+      document.getElementById('admin-product-form').reset();
+      document.getElementById('adm-prod-id').value = '';
+      document.getElementById('adm-prod-price').value = '325';
+      document.getElementById('adm-prod-fabric').value = 'Cotton';
+      document.getElementById('adm-prod-fit').value = 'Regular Fit';
+    }
+
+    document.getElementById('admin-product-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const idInput = document.getElementById('adm-prod-id').value;
+      const nameAr = document.getElementById('adm-prod-name-ar').value.trim();
+      const nameEn = document.getElementById('adm-prod-name-en').value.trim();
+      const sku = document.getElementById('adm-prod-sku').value.trim();
+      const price = Number(document.getElementById('adm-prod-price').value);
+      const compareVal = Number(document.getElementById('adm-prod-compare').value || 0);
+      const category = document.getElementById('adm-prod-category').value;
+      const fabric = document.getElementById('adm-prod-fabric').value.trim() || 'Cotton';
+      const fit = document.getElementById('adm-prod-fit').value.trim() || 'Regular Fit';
+      const description = document.getElementById('adm-prod-desc').value.trim();
+      const isNew = document.getElementById('adm-prod-new').checked;
+      const isBestSeller = document.getElementById('adm-prod-bestseller').checked;
+      const active = document.getElementById('adm-prod-active').checked;
+
+      if (idInput) {
+        const prod = state.products.find(x => x.id === idInput);
+        if (prod) {
+          Object.assign(prod, {
+            nameAr, nameEn, sku, price,
+            compareAtPrice: compareVal > 0 ? compareVal : null,
+            category, fabric, fit, description, isNew, isBestSeller, active
+          });
+        }
+        showToast('تم تحديث بيانات المنتج');
+      } else {
+        state.products.push({
+          id: `prod-${Date.now()}`,
+          sku,
+          barcode: String(Math.floor(6221000000000 + Math.random() * 999999)),
+          nameAr,
+          nameEn,
+          category,
+          price,
+          compareAtPrice: compareVal > 0 ? compareVal : null,
+          isNew,
+          isBestSeller,
+          popularity: 85,
+          salesCount: 10,
+          active,
+          fabric,
+          fit,
+          colorNameAr: 'أساسي',
+          colorNameEn: 'Standard',
+          colorHex: '#333333',
+          shirtStroke: '#111111',
+          description,
+          descriptionAr: description,
+          sizes: ['M', 'L', 'XL', '2XL'],
+          stockBySize: { M: 10, L: 10, XL: 10, '2XL': 5 },
+          branchStock: {}
+        });
+        showToast('تمت إضافة المنتج الجديد إلى الكتالوج');
+      }
+
+      saveState();
+      resetAdminProductForm();
+      renderAll();
+    });
+
+    function deleteProductInAdmin(prodId) {
+      state.products = state.products.filter(p => p.id !== prodId);
+      saveState();
+      renderAll();
+      showToast('تم حذف المنتج');
+    }
+
+    document.getElementById('stock-movement-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const type = document.getElementById('mov-type').value;
+      const prodId = document.getElementById('mov-product').value;
+      const size = document.getElementById('mov-size').value;
+      const fromBr = document.getElementById('mov-from-branch').value;
+      const toBr = document.getElementById('mov-to-branch').value;
+      const qty = Math.max(1, Number(document.getElementById('mov-qty').value));
+
+      const prod = state.products.find(p => p.id === prodId);
+      if (!prod) return;
+
+      if (type === 'damaged') {
+        prod.stockBySize[size] = Math.max(0, Number(prod.stockBySize[size] || 0) - qty);
+        state.stockMovements.unshift(`[DAMAGED] ${prod.nameAr} (${size}) × ${qty} — ${new Date().toLocaleTimeString('ar-EG')}`);
+      } else if (type === 'adjust') {
+        prod.stockBySize[size] = Number(prod.stockBySize[size] || 0) + qty;
+        state.stockMovements.unshift(`[ADJUST +${qty}] ${prod.nameAr} (${size}) — ${new Date().toLocaleTimeString('ar-EG')}`);
+      } else {
+        if (!prod.branchStock[toBr]) prod.branchStock[toBr] = { M: 0, L: 0, XL: 0, '2XL': 0 };
+        prod.branchStock[toBr][size] = Number(prod.branchStock[toBr][size] || 0) + qty;
+        state.stockMovements.unshift(`[TRANSFER ${qty}] ${prod.nameAr} (${size}) إلى فرع ${toBr} — ${new Date().toLocaleTimeString('ar-EG')}`);
+      }
+
+      saveState();
+      renderAdminDashboard();
+      renderBranchStockResult();
+      showToast('تم تسجيل حركة المخزون');
+    });
+
+    function updateOrderStatus(orderNumber, newStatus) {
+      const ord = state.orders.find(o => o.orderNumber === orderNumber);
+      if (!ord) return;
+      ord.status = newStatus;
+      saveState();
+      renderOrdersList();
+      renderAdminDashboard();
+      showToast(`تم تحديث حالة الطلب ${orderNumber} إلى ${newStatus}`);
+    }
+
+    function printOrderInvoice(orderNumber) {
+      const ord = state.orders.find(o => o.orderNumber === orderNumber);
+      if (!ord) return;
+      const box = document.getElementById('printable-invoice-box');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="flex items-center justify-between border-b border-gray-300 pb-3">
+          <div>
+            <h4 class="text-xl font-black">REDS — فاتورة طلب</h4>
+            <p class="text-xs text-gray-500 font-mono">Order: ${ord.orderNumber} | Date: ${ord.createdAt}</p>
+          </div>
+          <button type="button" onclick="window.print()" class="no-print px-4 py-2 rounded-xl bg-redsBlack text-white text-xs font-extrabold">طباعة الفاتورة</button>
+        </div>
+        <div class="text-xs space-y-1">
+          <p><strong>العميل:</strong> ${ord.customer.fullName} — ${ord.customer.mobile}</p>
+          <p><strong>العنوان:</strong> ${ord.customer.governorate}، ${ord.customer.city}، ${ord.customer.area}، ${ord.customer.address}، مبنى ${ord.customer.building}</p>
+          <p><strong>الحالة:</strong> ${ord.status} | <strong>طريقة الدفع:</strong> ${ord.paymentMethod}</p>
+        </div>
+        <div class="border-t border-gray-200 pt-3 text-xs space-y-1">
+          ${ord.items.map(i => `<div class="flex justify-between"><span>${i.nameAr} (${i.sku}) — مقاس ${i.size} × ${i.qty}</span><strong>${i.price * i.qty} EGP</strong></div>`).join('')}
+        </div>
+        <div class="border-t border-gray-300 pt-3 flex justify-between text-sm font-black">
+          <span>الإجمالي النهائي</span>
+          <span>${ord.totals.total} EGP</span>
+        </div>
+      `;
+      box.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleBranchVerification(branchId) {
+      const br = state.branches.find(b => b.id === branchId);
+      if (!br) return;
+      br.verifiedActive = !br.verifiedActive;
+      saveState();
+      renderAdminDashboard();
+      renderBranchesView();
+      showToast(`تم تحديث حالة التحقق للفرع: ${br.nameAr}`);
+    }
+
+    // =======================================================================
+    // SIZE GUIDE, WISHLIST, POLICIES & NEWSLETTER
+    // =======================================================================
+    function openSizeGuideModal(catKey = 'shirts') {
+      document.getElementById('size-guide-modal').classList.remove('hidden');
+      renderSizeChart(catKey);
+    }
+
+    function closeSizeGuideModal() {
+      document.getElementById('size-guide-modal').classList.add('hidden');
+    }
+
+    function renderSizeChart(catKey) {
+      const chart = SIZE_CHARTS[catKey] || SIZE_CHARTS.shirts;
+      document.getElementById('size-chart-table-wrap').innerHTML = `
+        <h4 class="text-sm font-black text-redsBlack mb-2">${chart.title}</h4>
+        <table class="w-full text-xs border-collapse border border-gray-200">
+          <thead class="bg-redsGrayLight">
+            <tr>
+              <th class="p-2 border border-gray-200">Size</th>
+              <th class="p-2 border border-gray-200">Chest</th>
+              <th class="p-2 border border-gray-200">Shoulder</th>
+              <th class="p-2 border border-gray-200">Waist</th>
+              <th class="p-2 border border-gray-200">Hips</th>
+              <th class="p-2 border border-gray-200">Length</th>
+              <th class="p-2 border border-gray-200">Sleeve</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${chart.rows.map(r => `
+              <tr class="text-center font-bold">
+                <td class="p-2 border border-gray-200 bg-gray-50">${r.size}</td>
+                <td class="p-2 border border-gray-200">${r.chest}</td>
+                <td class="p-2 border border-gray-200">${r.shoulder}</td>
+                <td class="p-2 border border-gray-200">${r.waist}</td>
+                <td class="p-2 border border-gray-200">${r.hips}</td>
+                <td class="p-2 border border-gray-200">${r.length}</td>
+                <td class="p-2 border border-gray-200">${r.sleeve}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function toggleWishlist(prodId) {
+      if (state.wishlist.includes(prodId)) {
+        state.wishlist = state.wishlist.filter(id => id !== prodId);
+        showToast('تمت الإزالة من المفضلة');
+      } else {
+        state.wishlist.push(prodId);
+        showToast('تمت الإضافة إلى المفضلة');
+      }
+      saveState();
+      updateCartBadges();
+      renderAll();
+    }
+
+    function openWishlistDrawer() {
+      const modal = document.getElementById('info-modal');
+      document.getElementById('info-modal-title').textContent = `قائمة المفضلة (${state.wishlist.length})`;
+      const items = state.wishlist.map(id => state.products.find(p => p.id === id)).filter(Boolean);
+      document.getElementById('info-modal-body').innerHTML = items.length === 0
+        ? `<p class="text-gray-500">قائمة المفضلة فارغة حالياً. اضغط على أيقونة القلب في أي منتج لإضافته.</p>`
+        : items.map(p => `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-gray-200">
+            <div>
+              <div class="font-extrabold text-redsBlack">${p.nameAr}</div>
+              <div class="text-xs text-gray-500">${p.price} EGP • ${p.sku}</div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="closeInfoModal(); openProductModal('${p.id}')" class="px-3 py-1.5 rounded-lg bg-redsBlack text-white text-xs font-bold">عرض</button>
+              <button type="button" onclick="toggleWishlist('${p.id}'); openWishlistDrawer()" class="px-2.5 py-1.5 rounded-lg bg-redsGrayLight text-redsRed text-xs font-bold">حذف</button>
+            </div>
+          </div>
+        `).join('');
+      modal.classList.remove('hidden');
+    }
+
+    function openPolicyModal(type) {
+      const titles = {
+        shipping: 'سياسة الشحن والتوصيل (Shipping Policy)',
+        returns: 'سياسة الاستبدال والاسترجاع (Return & Exchange Policy)',
+        privacy: 'الخصوصية والشروط والأحكام (Privacy & Terms)'
+      };
+      const bodies = {
+        shipping: '<p>يتم شحن الطلبات داخل محافظات جمهورية مصر العربية بعملة الجنيه المصري (EGP) مع إتاحة تتبع حالة الطلب برقم الطلب ورقم الموبايل.</p>',
+        returns: '<p>تخضع طلبات الاستبدال والاسترجاع لشروط حالة المنتج الأصلية والفاتورة المعتمدة وفق سياسات REDS التجارية.</p>',
+        privacy: '<p>نحترم خصوصية بيانات العملاء ولا نشارك معلومات التواصل أو الطلبات مع أطراف غير مخولة. الموقع الرسمي: redsclo.com.</p>'
+      };
+      document.getElementById('info-modal-title').textContent = titles[type] || 'سياسة REDS';
+      document.getElementById('info-modal-body').innerHTML = bodies[type] || '';
+      document.getElementById('info-modal').classList.remove('hidden');
+    }
+
+    function closeInfoModal() {
+      document.getElementById('info-modal').classList.add('hidden');
+    }
+
+    // =======================================================================
+    // EVENT LISTENERS & INITIALIZATION
+    // =======================================================================
+    function renderAll() {
+      renderStorefrontSections();
+      renderCatalog();
+      renderCartViews();
+      renderBranchesView();
+      renderAdminDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Announcement controls
+      document.getElementById('prev-announcement').addEventListener('click', () => {
+        state.announcementIndex = (state.announcementIndex - 1 + ANNOUNCEMENTS[state.lang].length) % ANNOUNCEMENTS[state.lang].length;
+        renderAnnouncement();
+      });
+      document.getElementById('next-announcement').addEventListener('click', () => {
+        state.announcementIndex = (state.announcementIndex + 1) % ANNOUNCEMENTS[state.lang].length;
+        renderAnnouncement();
+      });
+
+      // Language & Mobile Menu
+      document.getElementById('lang-toggle-btn').addEventListener('click', toggleLanguage);
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => toggleMobileMenu());
+
+      // Live search inputs
+      document.getElementById('global-search-input').addEventListener('input', e => handleLiveSearch(e.target.value, 'search-suggestions-dropdown'));
+      document.getElementById('mobile-search-input').addEventListener('input', e => handleLiveSearch(e.target.value, 'mobile-search-suggestions'));
+      document.getElementById('catalog-search-input').addEventListener('input', e => {
+        state.filters.search = e.target.value;
+        renderCatalog();
+      });
+
+      // Catalog filter controls
+      document.getElementById('filter-category').addEventListener('change', e => { state.filters.category = e.target.value; renderCatalog(); });
+      document.getElementById('filter-color').addEventListener('change', e => { state.filters.color = e.target.value; renderCatalog(); });
+      document.getElementById('filter-fabric').addEventListener('change', e => { state.filters.fabric = e.target.value; renderCatalog(); });
+      document.getElementById('filter-max-price').addEventListener('input', e => {
+        state.filters.maxPrice = Number(e.target.value);
+        document.getElementById('filter-price-val').textContent = `${state.filters.maxPrice} EGP`;
+        renderCatalog();
+      });
+      document.getElementById('filter-in-stock').addEventListener('change', e => { state.filters.inStockOnly = e.target.checked; renderCatalog(); });
+      document.getElementById('filter-new-only').addEventListener('change', e => { state.filters.newOnly = e.target.checked; renderCatalog(); });
+      document.getElementById('filter-discount-only').addEventListener('change', e => { state.filters.discountOnly = e.target.checked; renderCatalog(); });
+      document.getElementById('sort-products').addEventListener('change', e => { state.filters.sort = e.target.value; renderCatalog(); });
+
+      // Branch filters
+      document.getElementById('branch-search-input').addEventListener('input', renderBranchesView);
+      document.getElementById('branch-gov-filter').addEventListener('change', renderBranchesView);
+      document.getElementById('branch-status-filter').addEventListener('change', renderBranchesView);
+      document.getElementById('admin-order-search').addEventListener('input', renderAdminDashboard);
+
+      // Newsletter form
+      document.getElementById('newsletter-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = document.getElementById('newsletter-email').value.trim();
+        const st = document.getElementById('newsletter-status');
+        st.textContent = `تم تسجيل البريد (${email}) في نشرة REDS بنجاح.`;
+        st.classList.remove('hidden');
+        this.reset();
+        showToast('تم الاشتراك في النشرة البريدية لـ REDS');
+      });
+
+      updateCartBadges();
+      renderAnnouncement();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
